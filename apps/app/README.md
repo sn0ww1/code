@@ -1,32 +1,31 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset="../../.github/assets/app_cover_light.png">
-	<img alt="Modrinth App Cover" src="../../.github/assets/app_cover.png">
-</picture>
+# BlockLauncher
 
-## Modrinth App
+BlockLauncher is an experimental desktop Minecraft launcher based on the open-source application code in the Modrinth repository. This fork is maintained independently and is not an official Modrinth product.
 
-The Modrinth App is a desktop application for managing your Minecraft mods. It is built with [Tauri](https://tauri.app/) and [Vue](https://vuejs.org/).
-
-If you're not a developer and you've stumbled upon this repository, you can download the latest release of the app from the [Modrinth website](https://modrinth.com/app).
+The desktop shell uses [Tauri 2](https://tauri.app/), [Vue 3](https://vuejs.org/), TypeScript, and a Rust backend. The existing codebase still contains Modrinth API integrations and some upstream assets; these are being reviewed and separated deliberately rather than removed blindly.
 
 ## Development
 
-### Pre-requisites
+### Prerequisites
 
-Before you begin, ensure you have the following installed on your machine:
+Before building, install:
 
-- [Node.js](https://nodejs.org/en/)
+- [Node.js](https://nodejs.org/)
 - [pnpm](https://pnpm.io/)
 - [Rust](https://www.rust-lang.org/tools/install)
-- [Tauri](https://v2.tauri.app/start/prerequisites/)
+- [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
 
 ### Setup
 
-Follow these steps to set up your development environment:
+From the repository root:
 
 ```bash
 pnpm install
 pnpm app:dev
 ```
 
-You should now have a development build of the app running with hot-reloading enabled. Any changes you make to the code will automatically refresh the app.
+The current branch is a development base, not a distributable release. The remaining Modrinth artwork and branding must be replaced or removed before distribution, as required by the repository's [copying guidelines](../../COPYING.md).
+
+## Licensing
+
+The app shell source is licensed under GPL-3.0-only. Preserve the license and attribution notices, and check each package's own license before redistributing a build.
