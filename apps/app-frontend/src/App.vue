@@ -1,7 +1,6 @@
 <script setup>
 import { ModrinthApiError } from '@modrinth/api-client'
 import {
-	ArrowBigUpDashIcon,
 	ArrowLeftRightIcon,
 	CompassIcon,
 	ImageIcon,
@@ -157,7 +156,6 @@ import {
 	syncedServersQueryOptions,
 } from '@/helpers/synced-options'
 import { syncedPackQueryOptions } from '@/helpers/synced-packs'
-import { hasActivePride26Midas, hasMidasBadge } from '@/helpers/user-campaigns.ts'
 import { get_user_preferences } from '@/helpers/user-preferences.ts'
 import { parse_modrinth_user_link } from '@/helpers/users'
 import {
@@ -272,12 +270,6 @@ const serverPlay = {
 	},
 }
 provideServerPlay(serverPlay)
-const { data: authenticatedModrinthUser } = useQuery({
-	queryKey: computed(() => ['authenticated-user', 'campaigns', credentials.value?.user?.id]),
-	queryFn: () => tauriApiClient.labrinth.users_v3.getAuthenticated(),
-	enabled: () => !!credentials.value?.session,
-	retry: false,
-})
 useQuery({
 	queryKey: computed(() => instanceKeys.sharedEligibility(credentials.value?.user?.id)),
 	queryFn: can_current_user_use_shared_instances,
@@ -288,13 +280,7 @@ useQuery({
 	refetchOnWindowFocus: false,
 	refetchOnReconnect: false,
 })
-const hasPlus = computed(
-	() =>
-		!!credentials.value?.user &&
-		(hasMidasBadge(credentials.value.user) ||
-			hasActivePride26Midas(authenticatedModrinthUser.value?.campaigns?.pride_26)),
-)
-const { width: sidebarWidth, animatedWidth: animatedSidebarWidth } = useSidebarSize(hasPlus)
+const { width: sidebarWidth, animatedWidth: animatedSidebarWidth } = useSidebarSize()
 const sidebarWidthPx = computed(() => `${animatedSidebarWidth.value}px`)
 const offline = ref(!navigator.onLine)
 window.addEventListener('offline', () => {
@@ -304,10 +290,9 @@ window.addEventListener('online', () => {
 	offline.value = false
 })
 
-const showAd = computed(() => false)
 providePageContext({
 	hierarchicalSidebarAvailable: ref(true),
-	showAds: showAd,
+	showAds: ref(false),
 	adConsentAvailable: ref(false),
 	floatingActionBarOffsets: {
 		left: ref(APP_LEFT_NAV_WIDTH),
@@ -556,10 +541,6 @@ const messages = defineMessages({
 	restarting: {
 		id: 'app.restarting',
 		defaultMessage: 'Restarting...',
-	},
-	upgradeToModrinthPlus: {
-		id: 'app.nav.upgrade-to-modrinth-plus',
-		defaultMessage: 'Upgrade to Modrinth+',
 	},
 })
 
@@ -1195,16 +1176,6 @@ const modrinthAccountMenuOptions = computed(() => [
 		label: formatMessage(messages.viewProfile),
 		icon: UserIcon,
 		action: () => router.push(`/user/${encodeURIComponent(credentials.value.user.username)}`),
-	},
-	{
-		id: 'plus',
-		label: formatMessage(messages.upgradeToModrinthPlus),
-		icon: ArrowBigUpDashIcon,
-		type: 'link',
-		href: 'https://modrinth.plus?app',
-		target: '_blank',
-		tone: 'purple',
-		shown: !hasPlus.value,
 	},
 	{
 		id: 'add-friend',
@@ -2037,8 +2008,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		<AppSidebar
 			ref="sidebar"
 			:credentials="credentials"
-			:has-plus="hasPlus"
-			:show-ad="showAd"
 			:visible="sidebarVisible"
 			:request-sign-in="() => requestSignIn()"
 			@create-instance="installationModal?.show()"
