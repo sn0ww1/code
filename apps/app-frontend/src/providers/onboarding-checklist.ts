@@ -32,10 +32,8 @@ export function setupOnboardingChecklistProvider(
 		isReady: computed(() => checklist.value !== undefined),
 		showChecklist: computed(() => {
 			const state = checklist.value
-			return (
-				state?.show_checklist === true &&
-				!(state.has_created_instance && state.has_logged_into_minecraft)
-			)
+			if (!state?.show_checklist) return false
+			return !(state.has_created_instance && state.has_logged_into_minecraft)
 		}),
 	}
 
