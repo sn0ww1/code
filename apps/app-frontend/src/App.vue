@@ -539,7 +539,7 @@ const messages = defineMessages({
 	},
 	signInToModrinthAccount: {
 		id: 'app.nav.sign-in-to-modrinth-account',
-		defaultMessage: 'Sign into Modrinth',
+		defaultMessage: 'Modrinth account (optional)',
 	},
 	loadingProfile: {
 		id: 'app.nav.loading-profile',
@@ -2042,7 +2042,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 			:visible="sidebarVisible"
 			:request-sign-in="() => requestSignIn()"
 			@create-instance="installationModal?.show()"
-			@login-modrinth="signIn"
 		/>
 	</div>
 	<I18nDebugPanel />

@@ -25,7 +25,6 @@ const props = defineProps<{
 
 const emit = defineEmits<{
 	'create-instance': []
-	'login-modrinth': []
 }>()
 
 const { formatMessage } = useVIntl()
@@ -107,7 +106,6 @@ const messages = defineMessages({
 				<OnboardingChecklist
 					@create-instance="emit('create-instance')"
 					@login-minecraft="accounts?.login()"
-					@login-modrinth="emit('login-modrinth')"
 				/>
 				<div
 					id="sidebar-teleport-target"
