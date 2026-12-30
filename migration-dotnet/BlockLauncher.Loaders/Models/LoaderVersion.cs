@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderVersion(LoaderKind Loader,string Version,string MinecraftVersion,bool Stable,Uri? DownloadUrl=null);
