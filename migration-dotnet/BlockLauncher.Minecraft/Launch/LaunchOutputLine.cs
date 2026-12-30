@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record LaunchOutputLine(bool IsError,string Text,DateTimeOffset Timestamp);
