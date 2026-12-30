@@ -68,3 +68,10 @@ Not yet ported:
 ## Policy
 
 Do not delete or rename Rust files during the port. Do not claim a subsystem is migrated until its C# implementation builds and its behavior has been tested. Keep the original branch as the reference and rollback point.
+
+
+## Cargo/build inventory
+
+The reference tree contains 25 `Cargo.toml` manifests and 2 `Cargo.lock` files, plus a Tauri configuration at `apps/app/tauri.conf.json`. These are still present in the reference code. The .NET solution scaffold now has projects for Core, Shared, Storage, Minecraft, Loaders, Networking, Backend and Desktop.
+
+Creating these projects does not mean the Rust crates have already been ported. Each crate's behavior and dependencies still need an implementation or a deliberate replacement before its manifest can be removed.
