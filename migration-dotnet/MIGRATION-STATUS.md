@@ -66,9 +66,10 @@
 - Windows runner;
 - .NET 8 SDK;
 - restore/build Desktop и его project references;
+- запуск тестового проекта Minecraft (добавлен в текущем изменении);
 - restore/build Backend.
 
-Workflow запускается на push/PR в рабочую ветку и вручную. Проверка `52782843405` завершилась ошибкой компиляции в SQLite repositories. После исправлений запущены проверки `52784987239` и `52791561142`, но они были отменены последующими push до завершения build. Проверка актуального коммита ещё ожидается; успешная сборка пока не подтверждена.
+Workflow запускается на push/PR в рабочую ветку и вручную. Проверка `52782843405` завершилась ошибкой компиляции в SQLite repositories. После исправлений запущены проверки `52784987239` и `52791561142`, но они были отменены последующими push до завершения build. Проверка коммита `0f7ae48bdb508bfc10253f5cc0bc2cf1526cfd48` (run `52793379393`) завершилась успешно: Desktop и Backend восстановили зависимости и собраны в Release. Это подтверждает компиляцию выбранных проектов, но не функциональную готовность лаунчера.
 
 ## Исправления по результатам CI
 
@@ -82,6 +83,8 @@ Workflow запускается на push/PR в рабочую ветку и в�
 
 ## Последние изменения launch pipeline
 
+- Добавлен отдельный xUnit-проект `BlockLauncher.Minecraft.Tests` с проверками токенов, памяти, аргументного builder, защиты пути instance и конфигурации Java process. Workflow запускает `dotnet test`.
+
 - `LaunchProcess` теперь непрерывно читает stdout/stderr параллельно, чтобы избежать блокировки Java-процесса при заполнении pipe buffers; строки выдаются через `OutputReceived`.
 - `LaunchTokenReplacer` исправлен: поддерживает стандартные `${name}` и `{name}` placeholders, не меняет неизвестные токены.
 - `LaunchValidation` проверяет наличие instance directory и Java executable, диапазон памяти и содержимое environment.
@@ -90,8 +93,7 @@ Workflow запускается на push/PR в рабочую ветку и в�
 
 ## Что остаётся сделать
 
-1. Завершить текущий CI build и исправить оставшиеся ошибки компиляции.
-2. Создать тестовые проекты и unit/integration tests для ключевых сервисов.
+1. Расширить unit/integration tests для ключевых сервисов Minecraft, Storage и Loaders.
 3. Завершить Minecraft installation pipeline: version manifest → libraries/assets → natives → Java runtime → launch.
 4. Довести Fabric/Forge/NeoForge/Quilt до полноценной установки и проверки запуска.
 5. Перенести Microsoft account authentication и безопасный token lifecycle.
