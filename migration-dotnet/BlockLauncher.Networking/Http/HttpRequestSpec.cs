@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public sealed record HttpRequestSpec(HttpMethod Method,Uri Uri,IReadOnlyDictionary<string,string>? Headers=null,HttpContent? Content=null,TimeSpan? Timeout=null);
