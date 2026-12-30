@@ -1,0 +1,2 @@
+namespace BlockLauncher.Loaders.Forge;
+public static class ForgeLibraryPathResolver { public static string Resolve(string root,string coordinate){if(!MavenCoordinate.TryParse(coordinate,out var c)||c is null)throw new FormatException("Invalid Maven coordinate.");var path=Path.GetFullPath(Path.Combine(root,c.RelativePath));var fullRoot=Path.GetFullPath(root);if(!path.StartsWith(fullRoot+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Forge library path escaped root.");return path;} }
