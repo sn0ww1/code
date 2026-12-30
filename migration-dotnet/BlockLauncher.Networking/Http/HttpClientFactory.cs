@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public static class HttpClientFactory { public static HttpClient Create(TimeSpan? timeout=null){return new HttpClient{Timeout=timeout??TimeSpan.FromSeconds(30)}; } }
