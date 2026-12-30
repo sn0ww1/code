@@ -61,10 +61,14 @@ public sealed class SqliteContentSyncRepository
         command.Parameters.AddWithValue("$id", contentSetId);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken)) return null;
-        return new(reader.GetString(0), ContentSetSyncStorageValues.ParseProvider(reader.GetString(1)),
-            reader.IsDBNull(2) ? null : reader.GetString(2), reader.IsDBNull(3) ? null : reader.GetString(3),
-            reader.IsDBNull(4) ? null : reader.GetInt64(4), ContentSetSyncStorageValues.ParseStatus(reader.GetString(5)),
-            reader.IsDBNull(6) ? null : reader.GetString(6));
+        return new(
+            reader.GetString(0),
+            ContentSetSyncStorageValues.ParseProvider(reader.GetString(1)),
+            reader.IsDBNull(2) ? null : reader.GetString(2),
+            reader.IsDBNull(6) ? null : reader.GetString(6),
+            reader.IsDBNull(3) ? null : reader.GetString(3),
+            reader.IsDBNull(4) ? null : reader.GetInt64(4),
+            ContentSetSyncStorageValues.ParseStatus(reader.GetString(5)));
     }
 
     public async Task UpsertSyncStateAsync(ContentSetSyncStateRecord state, CancellationToken cancellationToken = default)
