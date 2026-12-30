@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public static class AssetIndexSummarizer { public static AssetIndexSummary Summarize(AssetIndexDocument index){AssetIndexValidator.Validate(index);return new(index.Id,index.Objects.Count,index.Objects.Values.Sum(x=>x.Size),index.Objects.Values.Select(x=>x.Hash).Distinct(StringComparer.OrdinalIgnoreCase).LongCount());} }
