@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Abstractions; public interface ILoaderInstaller { LoaderKind Kind {get;} Task<LoaderInstallResult> InstallAsync(LoaderInstallRequest request,IProgress<LoaderInstallProgress>? progress=null,CancellationToken ct=default); }
