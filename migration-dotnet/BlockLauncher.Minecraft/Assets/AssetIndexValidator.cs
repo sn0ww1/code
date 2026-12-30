@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public static class AssetIndexValidator { public static void Validate(AssetIndexDocument index){ArgumentNullException.ThrowIfNull(index);if(string.IsNullOrWhiteSpace(index.Id))throw new InvalidDataException("Asset index id is missing.");foreach(var (name,item) in index.Objects){if(string.IsNullOrWhiteSpace(name)||item.Size<0||item.Hash.Length!=40||!item.Hash.All(Uri.IsHexDigit))throw new InvalidDataException($"Invalid asset entry: {name}");}}}
