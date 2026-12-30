@@ -1,1 +1,2 @@
-namespace BlockLauncher.Loaders.Models; public sealed record LoaderProfile(LoaderKind Loader,string Version,string MinecraftVersion,string MainClass,IReadOnlyList<string> GameArguments,IReadOnlyList<string>JvmArguments);
+namespace BlockLauncher.Loaders.Models;
+public sealed record LoaderProfile(LoaderKind Loader,string Version,string MinecraftVersion,string MainClass,IReadOnlyList<string> GameArguments,IReadOnlyList<string> JvmArguments,IReadOnlyList<string>? Libraries=null);
