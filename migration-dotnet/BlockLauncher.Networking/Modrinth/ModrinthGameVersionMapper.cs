@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthGameVersionMapper { public static string Normalize(string version){if(string.IsNullOrWhiteSpace(version)||version.Length>32||version.Any(c=>!(char.IsAsciiLetterOrDigit(c)||c is '.' or '-' or '_')))throw new ArgumentException("Invalid Minecraft version.",nameof(version));return version;} }
