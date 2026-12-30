@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Fabric; public sealed record FabricInstallerProfile(string Id,string InheritsFrom,string MainClass,IReadOnlyList<string> Libraries);
