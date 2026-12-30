@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Abstractions; public interface ILoaderArtifactResolver { Task<IReadOnlyList<LoaderArtifact>> ResolveAsync(LoaderVersion version,CancellationToken ct=default); }
