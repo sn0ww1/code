@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimeEnvironment { public static IReadOnlyDictionary<string,string> Build(string javaHome){var root=Path.GetFullPath(javaHome);return new Dictionary<string,string>{{"JAVA_HOME",root},{"PATH",Path.Combine(root,"bin")+Path.PathSeparator+(Environment.GetEnvironmentVariable("PATH")??"")}};} }
