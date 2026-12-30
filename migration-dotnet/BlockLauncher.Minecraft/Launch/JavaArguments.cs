@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record JavaArguments(IReadOnlyList<string> Vm,IReadOnlyList<string> Game,string MainClass) { public IReadOnlyList<string> Flatten()=>Vm.Concat(new[]{MainClass}).Concat(Game).ToArray(); }
