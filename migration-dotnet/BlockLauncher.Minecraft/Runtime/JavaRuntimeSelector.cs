@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimeSelector { public static JavaRuntimeSelection Select(IEnumerable<JavaRuntimeSelection> candidates,Version required){var list=candidates.Where(x=>x.IsCompatible&&x.Version>=required).OrderByDescending(x=>x.IsBundled).ThenByDescending(x=>x.Version).ToArray();return list.FirstOrDefault()??throw new InvalidOperationException("No compatible Java runtime was found.");} }
