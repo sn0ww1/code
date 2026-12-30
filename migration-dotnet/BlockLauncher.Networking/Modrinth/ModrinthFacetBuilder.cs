@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthFacetBuilder { public static string Build(IEnumerable<IEnumerable<string>> groups)=>System.Text.Json.JsonSerializer.Serialize(groups.Select(g=>g.Distinct(StringComparer.OrdinalIgnoreCase).ToArray()).ToArray());public static string Escape(string value)=>value.Replace("\\","\\\\").Replace("\"","\\\""); }
