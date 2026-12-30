@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public static class LoaderInstallOptionsValidator { public static LoaderInstallerOptions Validate(LoaderInstallerOptions options){if(options.MaximumParallelDownloads is <1 or >16)throw new ArgumentOutOfRangeException(nameof(options.MaximumParallelDownloads));return options;} }
