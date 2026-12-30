@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public sealed record LoaderVersionAvailability(LoaderKind Loader,string MinecraftVersion,bool Available,int VersionCount,DateTimeOffset CheckedAt);
