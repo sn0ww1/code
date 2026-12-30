@@ -6,6 +6,6 @@ public static class FabricProfileBuilder
  {
   ArgumentNullException.ThrowIfNull(metadata);
   var libs=FabricLibraryMapper.Map(metadata.Libraries.Common.Concat(metadata.Libraries.Client));
-  return new LoaderProfile(LoaderKind.Fabric,loaderVersion,minecraftVersion,metadata.MainClass.Client,Array.Empty<string>(),Array.Empty<string>(),libs.Select(x=>x.Name).ToArray());
+  return new LoaderProfile(LoaderKind.Fabric,loaderVersion,minecraftVersion,metadata.MainClass.Client,Array.Empty<string>(),Array.Empty<string>(),libs.Select(x=>new LoaderLibrary(x.Name,x.Url)).ToArray());
  }
 }
