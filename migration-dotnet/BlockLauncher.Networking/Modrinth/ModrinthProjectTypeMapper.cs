@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthProjectTypeMapper { public static string ToApi(ProjectType type)=>type switch{ProjectType.Mod=>"mod",ProjectType.Modpack=>"modpack",ProjectType.ResourcePack=>"resourcepack",ProjectType.Shader=>"shader",_=>throw new ArgumentOutOfRangeException(nameof(type))}; }
