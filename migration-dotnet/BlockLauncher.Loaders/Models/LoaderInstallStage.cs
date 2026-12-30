@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public enum LoaderInstallStage { Resolving,Downloading,Preparing,WritingProfile,Completed,Failed }
