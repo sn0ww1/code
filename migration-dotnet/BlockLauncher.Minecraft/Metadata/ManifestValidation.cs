@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Metadata;
+public static class ManifestValidation { public static bool IsSha1(string? value)=>value is { Length:40 } && value.All(Uri.IsHexDigit); public static bool IsSafeVersionId(string? value)=>!string.IsNullOrWhiteSpace(value)&&value.IndexOfAny(Path.GetInvalidFileNameChars())<0&&value is not "." and not ".."&&!value.Contains('/')&&!value.Contains('\\'); }
