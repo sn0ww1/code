@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ModrinthCachePolicy(TimeSpan ProjectTtl,TimeSpan VersionTtl,TimeSpan SearchTtl){public static ModrinthCachePolicy Default=>new(TimeSpan.FromMinutes(10),TimeSpan.FromMinutes(5),TimeSpan.FromMinutes(2));}
