@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ApiEndpoints { public static readonly Uri BaseUri=new("https://api.modrinth.com/v2/"); public static Uri Project(string id)=>new(BaseUri,$"project/{Uri.EscapeDataString(id)}"); public static Uri Version(string id)=>new(BaseUri,$"version/{Uri.EscapeDataString(id)}"); public static Uri Search=>new(BaseUri,"search"); }
