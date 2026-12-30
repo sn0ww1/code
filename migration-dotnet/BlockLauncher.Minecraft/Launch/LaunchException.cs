@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed class LaunchException : Exception { public LaunchException(string message,Exception? inner=null):base(message,inner){} }
