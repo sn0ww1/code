@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.State;
+public sealed record InstanceSelectionState(IReadOnlySet<string> SelectedIds){public InstanceSelectionState Toggle(string id)=>new(SelectedIds.Contains(id)?SelectedIds.Remove(id)?SelectedIds:new HashSet<string>(SelectedIds.Where(x=>x!=id)):new HashSet<string>(SelectedIds.Append(id)));}
