@@ -45,6 +45,7 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 - Content-entry record and SQLite adapter: list, upsert and delete rows in `instance_content_entries`, including requirement enum validation.
 - Content-set remote-reference and sync-state records with SQLite persistence, plus content update-check record and CRUD persistence.
 
+- Added instance-file reconciliation primitives: canonical managed-content path validation, SHA-1 hashing, path identity/snapshot/change records, reconciliation result/change-set records, folder mapping and a service that discovers files, updates persisted metadata and marks missing records. The service must be serialized against install/toggle/remove operations; it is not yet a replacement for the full Rust content-store transaction and managed-file recovery logic.
 - Minecraft content filesystem scanner: discovers supported JAR/ZIP files in mods, datapacks, resourcepacks and shaderpacks, tracks disabled suffixes, and rejects paths outside the instances root.
 - Debounced instance filesystem watcher: watches registered instance directories recursively, batches create/change/delete/rename/error notifications, and supports clean unregistration/disposal.
 - Content lock repository: lists, queries, acquires and releases SQLite locks for instance content files.
@@ -59,7 +60,7 @@ The content-set and instance-link adapters use the existing schema and do not cr
 ## Remaining migration
 
 1. Finish instance persistence: icon config, metadata aggregation, patch semantics and transactional creation/removal. Basic sync preference persistence is now present.
-2. Connect the watcher to launcher events and implement content hashing/reconciliation, bulk content mutations and end-to-end content synchronization. Watcher, basic filesystem discovery and SQLite records are now present. Basic file/content-entry/sync/update-check persistence is now present.
+2. Connect the watcher to launcher events and complete content hashing/reconciliation, bulk content mutations and end-to-end content synchronization. Basic file reconciliation is now present, but content-store transactional replacement, rollback, external-change detection and binding recovery remain.
 3. Port Minecraft version metadata, Java discovery/download, libraries/assets and launch process.
 4. Port Fabric, Forge, NeoForge and Quilt installers.
 5. Port Microsoft/Xbox/Minecraft authentication and Modrinth API/networking behavior.
