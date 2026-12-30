@@ -1,2 +1,2 @@
 namespace BlockLauncher.Networking.Modrinth;
-public static class ModrinthProjectVersionComparer { public static bool IsNewer(ProjectVersion candidate,ProjectVersion installed)=>candidate.DatePublished>installed.DatePublished&&!candidate.Id.Equals(installed.Id,StringComparison.Ordinal); }
+public static class ModrinthProjectVersionComparer { public static bool IsNewer(ProjectVersion candidate,ProjectVersion installed)=>candidate.Published>installed.Published&&!candidate.Id.Equals(installed.Id,StringComparison.Ordinal); }
