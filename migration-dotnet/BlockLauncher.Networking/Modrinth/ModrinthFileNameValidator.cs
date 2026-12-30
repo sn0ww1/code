@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthFileNameValidator { public static string Validate(string name){if(string.IsNullOrWhiteSpace(name)||Path.IsPathRooted(name)||name.IndexOfAny(Path.GetInvalidFileNameChars())>=0||name is "." or "..")throw new InvalidDataException("Invalid project file name.");return name;} }
