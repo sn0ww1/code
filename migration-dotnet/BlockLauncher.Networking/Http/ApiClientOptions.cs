@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public sealed record ApiClientOptions(string UserAgent,TimeSpan Timeout,RetryPolicy RetryPolicy) { public static ApiClientOptions Default {get;}=new("BlockLauncher/1.0",TimeSpan.FromSeconds(30),RetryPolicy.Default); }
