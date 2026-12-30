@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public interface IApiClient { Task<T> GetJsonAsync<T>(Uri uri,CancellationToken cancellationToken=default); Task<TResponse> SendJsonAsync<TRequest,TResponse>(HttpMethod method,Uri uri,TRequest body,CancellationToken cancellationToken=default); }
