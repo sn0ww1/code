@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ProjectVersionInstallPlan(string ProjectId,string VersionId,IReadOnlyList<ProjectVersionFile> Files,IReadOnlyList<ProjectVersionDependency> Dependencies);
