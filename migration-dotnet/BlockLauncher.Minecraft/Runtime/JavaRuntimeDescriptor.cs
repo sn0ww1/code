@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public sealed record JavaRuntimeDescriptor(string Component,string Version,string Platform,string ArchiveType,IReadOnlyList<JavaRuntimeFileDescriptor> Files);
