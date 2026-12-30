@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Fabric; public sealed record FabricVersion(string Version,bool Stable);
