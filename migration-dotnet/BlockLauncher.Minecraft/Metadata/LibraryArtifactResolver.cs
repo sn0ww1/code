@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public static class LibraryArtifactResolver { public static DownloadArtifact? Resolve(LibraryDefinition library)=>library.Downloads?.Artifact; public static IReadOnlyDictionary<string,DownloadArtifact> ResolveClassifiers(LibraryDefinition library)=>library.Downloads?.Classifiers??new Dictionary<string,DownloadArtifact>(); }
