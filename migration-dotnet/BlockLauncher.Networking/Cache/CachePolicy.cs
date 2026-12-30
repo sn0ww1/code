@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Cache;
+public sealed record CachePolicy(TimeSpan TimeToLive,bool Revalidate=true,bool CacheFailures=false) { public static CachePolicy NoCache {get;}=new(TimeSpan.Zero,false); }
