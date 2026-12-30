@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthLoaderMapper { private static readonly HashSet<string> Known=new(StringComparer.OrdinalIgnoreCase){"fabric","forge","neoforge","quilt","liteloader","risugami"};public static string Normalize(string loader)=>Known.Contains(loader)?loader.ToLowerInvariant():throw new ArgumentException("Unsupported Modrinth loader.",nameof(loader)); }
