@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallPlan(InstallRequest Request,IReadOnlyList<DownloadRequest> Downloads,long ExpectedBytes);
