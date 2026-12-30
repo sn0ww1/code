@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthVersionSelector { public static ProjectVersion Select(IEnumerable<ProjectVersion> versions,string gameVersion,string? loader=null){return versions.Where(v=>v.GameVersions.Contains(gameVersion,StringComparer.OrdinalIgnoreCase)&&(loader is null||v.Loaders.Contains(loader,StringComparer.OrdinalIgnoreCase))).OrderByDescending(v=>v.DatePublished).FirstOrDefault()??throw new InvalidOperationException("No matching project version was found.");} }
