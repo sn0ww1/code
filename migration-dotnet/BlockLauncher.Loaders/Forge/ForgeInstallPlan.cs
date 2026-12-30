@@ -1,0 +1,2 @@
+namespace BlockLauncher.Loaders.Forge;
+public sealed record ForgeInstallPlan(string MinecraftVersion,string ForgeVersion,string InstallerPath,string LibrariesDirectory,IReadOnlyList<ForgeProcessorData> Processors,IReadOnlyList<ForgeDataValue> Data);
