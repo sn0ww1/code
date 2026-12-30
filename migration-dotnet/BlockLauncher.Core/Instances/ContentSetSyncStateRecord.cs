@@ -46,6 +46,7 @@ public sealed record ContentSetSyncStateRecord(
     string ContentSetId,
     ContentSetSyncProvider Provider,
     string? AppliedUpdateId,
+    string? AppliedBacktrackVersion,
     string? LatestAvailableUpdateId,
     long? CheckedAt,
     ContentSetSyncStatus Status);
