@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ModrinthProjectVersionDetails(string Id,string ProjectId,string Name,string VersionNumber,string Changelog,ProjectVersionType VersionType,DateTimeOffset Published,IReadOnlyList<string> GameVersions,IReadOnlyList<string> Loaders,IReadOnlyList<ProjectVersionFile> Files,IReadOnlyList<ProjectVersionDependency> Dependencies);
