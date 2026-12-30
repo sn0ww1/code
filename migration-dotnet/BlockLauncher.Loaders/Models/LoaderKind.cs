@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public enum LoaderKind { Fabric,Forge,NeoForge,Quilt }
