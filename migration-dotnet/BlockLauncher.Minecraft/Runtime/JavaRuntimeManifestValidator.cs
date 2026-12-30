@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimeManifestValidator { public static void Validate(JavaRuntimeManifest m){if(string.IsNullOrWhiteSpace(m.Component)||string.IsNullOrWhiteSpace(m.Version))throw new InvalidDataException("Runtime identity is missing.");if(m.FileCount<1||m.TotalBytes<0)throw new InvalidDataException("Runtime manifest counters are invalid.");if(Path.IsPathRooted(m.ExecutablePath)||m.ExecutablePath.Replace('\\','/').Split('/').Contains(".."))throw new InvalidDataException("Runtime executable path is unsafe.");} }
