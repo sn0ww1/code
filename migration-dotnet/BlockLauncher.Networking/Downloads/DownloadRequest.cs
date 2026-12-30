@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Downloads;
+public sealed record DownloadRequest(Uri Source,string DestinationPath,string? ExpectedSha1=null,string? ExpectedSha512=null,long? ExpectedSize=null,bool Overwrite=false);
