@@ -44,6 +44,9 @@ jobs:
       - name: Build desktop project and dependencies
         run: dotnet build migration-dotnet/BlockLauncher.Desktop/BlockLauncher.Desktop.csproj --configuration Release --no-restore
 
+      - name: Restore and test Minecraft components
+        run: dotnet test migration-dotnet/BlockLauncher.Minecraft.Tests/BlockLauncher.Minecraft.Tests.csproj --configuration Release
+
       - name: Restore backend
         run: dotnet restore migration-dotnet/BlockLauncher.Backend/BlockLauncher.Backend.csproj
 
