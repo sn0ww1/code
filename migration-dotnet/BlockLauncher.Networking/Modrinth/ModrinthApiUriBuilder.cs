@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthApiUriBuilder { public static Uri Search(string? query,int offset,int limit,string? index="relevance"){var q=System.Web.HttpUtility.ParseQueryString(string.Empty);if(!string.IsNullOrWhiteSpace(query))q["query"]=query;q["offset"]=Math.Max(0,offset).ToString();q["limit"]=Math.Clamp(limit,1,100).ToString();q["index"]=index??"relevance";return new Uri("https://api.modrinth.com/v2/search?"+q); } }
