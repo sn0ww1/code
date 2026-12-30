@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ProjectSearchHit(string ProjectId,string Slug,string Title,string Description,string ProjectType,int Downloads,double? Follows,string? IconUrl,IReadOnlyList<string> Categories,IReadOnlyList<string> Versions);
