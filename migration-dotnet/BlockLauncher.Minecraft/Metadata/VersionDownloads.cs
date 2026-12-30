@@ -1,0 +1,3 @@
+using System.Text.Json.Serialization;
+namespace BlockLauncher.Minecraft.Metadata;
+public sealed record VersionDownloads([property: JsonPropertyName("client")] DownloadArtifact Client,[property: JsonPropertyName("server")] DownloadArtifact? Server,[property: JsonPropertyName("client_mappings")] DownloadArtifact? ClientMappings,[property: JsonPropertyName("server_mappings")] DownloadArtifact? ServerMappings);
