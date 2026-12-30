@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Quilt; public sealed record QuiltLibrary(string Name,string Url,string? Sha1=null);
