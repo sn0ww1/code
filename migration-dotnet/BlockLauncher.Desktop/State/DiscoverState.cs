@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.State;
+public sealed record DiscoverState(string Query,string ProjectType,IReadOnlySet<string> Categories,string? GameVersion,string? Loader,DiscoverSort Sort,int Page,bool IsLoading);
