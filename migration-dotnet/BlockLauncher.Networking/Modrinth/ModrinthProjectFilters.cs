@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ModrinthProjectFilters(string? Query,IReadOnlyList<string> Categories,IReadOnlyList<string> GameVersions,IReadOnlyList<string> Loaders,IReadOnlyList<string> ProjectTypes,bool OpenSourceOnly=false);
