@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public sealed class AssetObjectPathResolver(string assetsRoot){private readonly string root=Path.GetFullPath(assetsRoot);public string Resolve(string hash){var path=Path.GetFullPath(Path.Combine(root,"objects",AssetObjectPath.FromHash(hash)));if(!path.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Asset path escaped root.");return path;}}
