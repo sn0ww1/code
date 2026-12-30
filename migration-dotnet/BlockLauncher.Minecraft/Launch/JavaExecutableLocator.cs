@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public static class JavaExecutableLocator { public static string GetExecutable(string javaHome){var path=Path.Combine(javaHome,"bin",OperatingSystem.IsWindows()?"java.exe":"java");if(!File.Exists(path))throw new FileNotFoundException("Java executable was not found.",path);return path;} }
