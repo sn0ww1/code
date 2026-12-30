@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Services; public static class LoaderInstallCleanup { public static void DeleteIfEmpty(string directory){if(Directory.Exists(directory)&&!Directory.EnumerateFileSystemEntries(directory).Any())Directory.Delete(directory);} }
