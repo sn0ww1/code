@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallResult(string VersionId,string VersionDirectory,DateTimeOffset CompletedAt,IReadOnlyList<string> InstalledFiles);
