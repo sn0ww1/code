@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public enum InstallStage { Queued,ResolvingMetadata,DownloadingClient,DownloadingLibraries,DownloadingAssets,ExtractingNatives,Verifying,Completed,Failed,Cancelled }
