@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed class LoaderInstallException : Exception { public LoaderKind Loader {get;} public LoaderInstallException(LoaderKind loader,string message,Exception? inner=null):base(message,inner)=>Loader=loader; }
