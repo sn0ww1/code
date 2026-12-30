@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Quilt; public sealed record QuiltInstallerProfile(string Id,string InheritsFrom,string MainClass,IReadOnlyList<string> Libraries);
