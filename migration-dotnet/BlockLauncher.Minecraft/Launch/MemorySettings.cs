@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record MemorySettings(int MinimumMb,int MaximumMb) { public MemorySettings Validate(){if(MinimumMb<256||MaximumMb<MinimumMb)throw new ArgumentOutOfRangeException(nameof(MinimumMb),"Invalid Java memory range.");return this;} }
