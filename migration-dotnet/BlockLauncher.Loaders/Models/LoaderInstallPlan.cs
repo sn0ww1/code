@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderInstallPlan(LoaderInstallRequest Request,LoaderVersion SelectedVersion,IReadOnlyList<LoaderArtifact> Artifacts,IReadOnlyList<LoaderDependency> Dependencies);
