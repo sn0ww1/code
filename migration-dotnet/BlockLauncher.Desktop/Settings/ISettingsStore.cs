@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Settings;
+public interface ISettingsStore { Task<LauncherSettings> LoadAsync(CancellationToken ct=default);Task SaveAsync(LauncherSettings settings,CancellationToken ct=default); }
