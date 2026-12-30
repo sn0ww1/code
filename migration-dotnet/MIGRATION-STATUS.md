@@ -60,6 +60,14 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 
 The content-set and instance-link adapters use the existing schema and do not create or alter tables. They are not yet a full instance-creation workflow: default sync preferences, filesystem watcher and reconciliation are not yet ported. Group and launch-override persistence now have separate adapters, but they are not yet composed into a single transactional instance-creation service.
 
+### Additional Minecraft and networking port (62 C# files added)
+
+- Added typed Mojang version manifest/details, version downloads, asset index/object, library download/rule/classifier, Java runtime manifest/file/download, logging configuration and launch-argument contracts.
+- Added Minecraft launch request/profile/environment and Java runtime information contracts, plus library-coordinate parsing, version/OS enums and manifest validation helpers.
+- Added reusable HTTP request/error, retry, pagination, rate-limit and API-page contracts; download request/progress/result/state/checksum contracts; generic cache policy/entry contracts.
+- Added Modrinth project/version/file/dependency, license/gallery, user/team, category/search contracts, project/version/dependency enums and API endpoint builders.
+- These are foundational typed contracts, not yet complete download/install/authentication workflows. They have not yet been compiled against the full solution; the next step is implementing and wiring the actual HTTP clients, metadata resolution and download pipeline.
+
 ## Remaining migration
 
 1. Finish instance persistence: icon config, metadata aggregation, patch semantics and transactional creation/removal. Basic sync preference persistence is now present.
