@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public static class AssetIndexValidator { public static void Validate(AssetIndex index){foreach(var pair in index.Objects){if(string.IsNullOrWhiteSpace(pair.Key)||!ManifestValidation.IsSha1(pair.Value.Hash)||pair.Value.Size<0)throw new InvalidDataException($"Invalid asset object '{pair.Key}'.");}} }
