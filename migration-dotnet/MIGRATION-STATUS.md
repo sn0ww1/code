@@ -39,10 +39,12 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 - Content-set model with storage enums verified against upstream Rust source.
 - SQLite content-set adapter: insert, get by ID and list by instance.
 - Instance-link record and SQLite adapter: read, upsert and delete, with validation for required fields in each supported link kind.
+- SQLite group repository: list and transactionally replace an instance's group memberships.
+- Launch-overrides JSON record and SQLite adapter: read, upsert and delete while preserving unknown JSON fields for forward compatibility.
 - Content source kinds and statuses match the upstream Rust definitions:
   `local`, `modrinth_modpack`, `server_project`, `modrinth_hosting`, `imported_modpack`, `shared_instance`; statuses `available`, `installing`, `stale`, `missing_files`.
 
-The content-set and instance-link adapters use the existing schema and do not create or alter tables. They are not yet a full instance-creation workflow: groups, launch overrides, default sync preferences, filesystem watcher and reconciliation are not yet ported.
+The content-set and instance-link adapters use the existing schema and do not create or alter tables. They are not yet a full instance-creation workflow: default sync preferences, filesystem watcher and reconciliation are not yet ported. Group and launch-override persistence now have separate adapters, but they are not yet composed into a single transactional instance-creation service.
 
 ## Remaining migration
 
