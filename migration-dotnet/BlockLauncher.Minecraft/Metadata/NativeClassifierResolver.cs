@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public static class NativeClassifierResolver { public static string? Resolve(LibraryDefinition library,string osKey){if(library.Natives is null||!library.Natives.TryGetValue(osKey,out var value))return null;return value.Replace("$"+"{arch}",Environment.Is64BitOperatingSystem?"64":"32",StringComparison.Ordinal);} }
