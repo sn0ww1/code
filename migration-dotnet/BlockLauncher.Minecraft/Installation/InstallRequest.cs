@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallRequest(string GameDirectory,string VersionId,bool IncludeAssets=true,bool IncludeLibraries=true,bool IncludeClient=true);
