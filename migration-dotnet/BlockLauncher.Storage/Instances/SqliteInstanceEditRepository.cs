@@ -145,7 +145,7 @@ public sealed class SqliteInstanceEditRepository
                 content.Parameters.AddWithValue("$loader", set.Loader.HasValue ? set.Loader.Value.ToString().ToLowerInvariant() : DBNull.Value);
                 content.Parameters.AddWithValue("$setLoaderVersion", set.LoaderVersion.IsSet ? 1 : 0);
                 content.Parameters.AddWithValue("$loaderVersion", set.LoaderVersion.IsSet ? (object?)set.LoaderVersion.Value ?? DBNull.Value : DBNull.Value);
-                content.Parameters.AddWithValue("$source", set.SourceKind.HasValue ? ContentSetStorageValues.ToStorage(set.SourceKind.Value) : DBNull.Value);
+                content.Parameters.AddWithValue("$source", set.SourceKind.HasValue ? ContentSourceKindStorage.ToStorage(set.SourceKind.Value) : DBNull.Value);
                 content.Parameters.AddWithValue("$modified", modifiedAt);
                 await content.ExecuteNonQueryAsync(cancellationToken);
             }
