@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderInstallerOptions(bool UseStableVersions=true,bool KeepInstallerFiles=false,int MaximumParallelDownloads=4);
