@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimePlanBuilder { public static JavaRuntimeDownloadPlan Build(JavaRuntimeDescriptor descriptor,string destination){foreach(var f in descriptor.Files)JavaRuntimeFileValidator.Validate(f);return new(Path.GetFullPath(destination),descriptor.Files,descriptor.Files.Sum(x=>x.Size));} }
