@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public static class JavaArgumentTokens { public const string ClassPath="-cp";public const string MainClassPlaceholder="$"+"{main_class}";public const string GameDirectoryPlaceholder="$"+"{game_directory}";public const string AssetsDirectoryPlaceholder="$"+"{assets_root}"; }
