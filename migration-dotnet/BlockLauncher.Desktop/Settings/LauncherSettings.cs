@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Settings;
+public sealed record LauncherSettings(string Language,string Theme,bool CloseToTray,bool CheckUpdates,DownloadSettings Downloads,JavaSettings Java,WindowSettings Window);
