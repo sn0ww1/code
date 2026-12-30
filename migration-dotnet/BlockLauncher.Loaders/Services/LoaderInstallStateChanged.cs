@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Services; public sealed record LoaderInstallStateChanged(LoaderInstallState State,DateTimeOffset Timestamp,string? Detail=null);
