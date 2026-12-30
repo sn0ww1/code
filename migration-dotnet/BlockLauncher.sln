@@ -1,0 +1,26 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Core", "BlockLauncher.Core\BlockLauncher.Core.csproj", "{5F36F2B1-7C20-4D0A-9B9E-1A1B2C3D4E50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Shared", "BlockLauncher.Shared\BlockLauncher.Shared.csproj", "{6A47A3C2-8D31-4E1B-AC0F-2B2C3D4E5F61}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Storage", "BlockLauncher.Storage\BlockLauncher.Storage.csproj", "{7B58B4D3-9E42-4F2C-BD10-3C3D4E5F6072}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Minecraft", "BlockLauncher.Minecraft\BlockLauncher.Minecraft.csproj", "{8C69C5E4-AF53-403D-CE21-4D4E5F607183}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Loaders", "BlockLauncher.Loaders\BlockLauncher.Loaders.csproj", "{9D7AD6F5-B064-414E-DF32-5E5F60718294}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Networking", "BlockLauncher.Networking\BlockLauncher.Networking.csproj", "{AE8BE706-C175-425F-E043-6F60718293A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Backend", "BlockLauncher.Backend\BlockLauncher.Backend.csproj", "{BF9CF817-D286-4360-F154-708192A3B4C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Desktop", "BlockLauncher.Desktop\BlockLauncher.Desktop.csproj", "{C0AD0928-E397-4471-0265-8192A3B4C5D7}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+EndGlobal
