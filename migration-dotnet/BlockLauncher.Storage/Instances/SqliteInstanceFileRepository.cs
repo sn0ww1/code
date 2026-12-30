@@ -69,6 +69,69 @@ public sealed class SqliteInstanceFileRepository
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
+    public async Task<InstanceFileRecord?> GetByRelativePathAsync(string instanceId, string relativePath, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(instanceId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(relativePath);
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT id, instance_id, relative_path, file_name, enabled, sha1, size, missing, added_at, modified_at
+            FROM instance_files WHERE instance_id = $instanceId AND relative_path = $path LIMIT 1;
+            """;
+        command.Parameters.AddWithValue("$instanceId", instanceId);
+        command.Parameters.AddWithValue("$path", relativePath);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken)
+            ? new(reader.GetString(0), reader.GetString(1), reader.GetString(2), reader.GetString(3),
+                reader.GetBoolean(4), reader.GetString(5), reader.GetInt64(6), reader.GetBoolean(7),
+                reader.GetInt64(8), reader.GetInt64(9))
+            : null;
+    }
+
+    public async Task<bool> SetMissingAsync(string id, bool missing, long modifiedAt, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE instance_files SET missing = $missing, modified_at = $modified WHERE id = $id AND missing <> $missing;";
+        command.Parameters.AddWithValue("$id", id);
+        command.Parameters.AddWithValue("$missing", missing ? 1 : 0);
+        command.Parameters.AddWithValue("$modified", modifiedAt);
+        return await command.ExecuteNonQueryAsync(cancellationToken) != 0;
+    }
+
+    public async Task<bool> RenameAsync(string id, string relativePath, string fileName, long modifiedAt, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(relativePath);
+        ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE instance_files SET relative_path = $path, file_name = $name, modified_at = $modified WHERE id = $id;";
+        command.Parameters.AddWithValue("$id", id);
+        command.Parameters.AddWithValue("$path", relativePath);
+        command.Parameters.AddWithValue("$name", fileName);
+        command.Parameters.AddWithValue("$modified", modifiedAt);
+        return await command.ExecuteNonQueryAsync(cancellationToken) != 0;
+    }
+
+    public async Task<bool> DeleteByRelativePathAsync(string instanceId, string relativePath, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(instanceId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(relativePath);
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "DELETE FROM instance_files WHERE instance_id = $instanceId AND relative_path = $path;";
+        command.Parameters.AddWithValue("$instanceId", instanceId);
+        command.Parameters.AddWithValue("$path", relativePath);
+        return await command.ExecuteNonQueryAsync(cancellationToken) != 0;
+    }
+
     public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
