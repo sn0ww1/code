@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimeSearchPath { public static IEnumerable<string> GetCandidates(){var names=OperatingSystem.IsWindows()?new[]{"java.exe"}:new[]{"java"};var paths=(Environment.GetEnvironmentVariable("PATH")??"").Split(Path.PathSeparator,StringSplitOptions.RemoveEmptyEntries);foreach(var dir in paths)foreach(var name in names){var candidate=Path.Combine(dir,name);if(File.Exists(candidate))yield return candidate;}} }
