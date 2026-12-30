@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Forge; public sealed record ForgeInstallerProfile(string Id,string InheritsFrom,string MainClass,IReadOnlyList<string> Libraries,IReadOnlyList<string> Arguments);
