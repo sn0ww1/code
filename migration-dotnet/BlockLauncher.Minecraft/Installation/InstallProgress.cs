@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallProgress(InstallStage Stage,int Completed,int Total,string? CurrentItem=null) { public double? Fraction=>Total>0?Math.Clamp((double)Completed/Total,0,1):null; }
