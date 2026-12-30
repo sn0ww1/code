@@ -18,6 +18,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: migration-build-${{ github.ref }}
+  cancel-in-progress: true
+
 
 jobs:
   build:
