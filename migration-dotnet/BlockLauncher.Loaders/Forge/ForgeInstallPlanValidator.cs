@@ -1,0 +1,2 @@
+namespace BlockLauncher.Loaders.Forge;
+public static class ForgeInstallPlanValidator { public static void Validate(ForgeInstallPlan p){if(string.IsNullOrWhiteSpace(p.MinecraftVersion)||string.IsNullOrWhiteSpace(p.ForgeVersion))throw new InvalidDataException("Forge version identity is missing.");foreach(var processor in p.Processors)ForgeProcessorValidator.Validate(processor);if(!File.Exists(p.InstallerPath))throw new FileNotFoundException("Forge installer archive was not found.",p.InstallerPath);} }
