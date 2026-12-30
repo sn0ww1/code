@@ -1,0 +1,3 @@
+using BlockLauncher.Loaders.Models;
+namespace BlockLauncher.Loaders.Quilt;
+public static class QuiltProfileBuilder { public static LoaderProfile Build(string minecraftVersion,string loaderVersion,string mainClass,IEnumerable<QuiltLibrary> libraries){if(string.IsNullOrWhiteSpace(mainClass))throw new ArgumentException("Quilt main class is required.",nameof(mainClass));var libs=libraries.Select(x=>new LoaderLibrary(x.Name,x.Url)).ToArray();return new(LoaderKind.Quilt,loaderVersion,minecraftVersion,mainClass,Array.Empty<string>(),Array.Empty<string>(),libs);} }
