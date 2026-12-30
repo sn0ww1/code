@@ -1,0 +1,2 @@
+namespace BlockLauncher.Loaders.Forge;
+public static class ForgeProcessorValidator { public static void Validate(ForgeProcessorData p){if(string.IsNullOrWhiteSpace(p.Jar))throw new InvalidDataException("Processor jar is missing.");if(p.Classpath.Any(string.IsNullOrWhiteSpace)||p.Arguments.Any(x=>x is null))throw new InvalidDataException("Processor contains invalid arguments.");} }
