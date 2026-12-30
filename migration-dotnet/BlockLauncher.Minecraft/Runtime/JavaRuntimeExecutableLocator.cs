@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public static class JavaRuntimeExecutableLocator { public static string Resolve(string runtimeRoot,JavaRuntimeManifest manifest){var root=Path.GetFullPath(runtimeRoot);var path=Path.GetFullPath(Path.Combine(root,manifest.ExecutablePath));if(!path.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!File.Exists(path))throw new FileNotFoundException("Installed Java executable was not found.",path);return path;} }
