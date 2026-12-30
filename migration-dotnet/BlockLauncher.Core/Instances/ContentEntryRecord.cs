@@ -1,13 +1,5 @@
 namespace BlockLauncher.Core.Instances;
 
-public enum ContentRequirement
-{
-    Required,
-    Optional,
-    Unsupported,
-    Unknown
-}
-
 public static class ContentRequirementStorageValues
 {
     public static string ToStorage(this ContentRequirement value) => value switch
