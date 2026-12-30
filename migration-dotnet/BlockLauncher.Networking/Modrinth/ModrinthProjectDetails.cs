@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record ModrinthProjectDetails(string Id,string Slug,string Title,string Description,string Body,string ProjectType,string Status,int Downloads,double Follows,IReadOnlyList<string> Categories,IReadOnlyList<string> GameVersions,IReadOnlyList<ProjectGalleryEntry> Gallery,ProjectLicenseInfo? License);
