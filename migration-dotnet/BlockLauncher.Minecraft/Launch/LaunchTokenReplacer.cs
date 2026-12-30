@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public static class LaunchTokenReplacer { public static string Replace(string value,IReadOnlyDictionary<string,string> tokens){foreach(var pair in tokens)value=value.Replace("+pair.Key+",pair.Value,StringComparison.Ordinal);return value;} }
