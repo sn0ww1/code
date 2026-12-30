@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public static class LoaderProfileId { public static string Format(LoaderKind loader,string minecraftVersion,string loaderVersion)=>$"{minecraftVersion}-{loader.ToString().ToLowerInvariant()}-{loaderVersion}"; }
