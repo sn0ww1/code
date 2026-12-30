@@ -1,10 +1,10 @@
 # Rust/Cargo to C# migration inventory
 
-This file is the migration ledger for the complete repository. It deliberately keeps the upstream Rust implementation intact until the corresponding .NET implementation has been built and verified.
+This is the migration ledger for the complete repository. The upstream Rust implementation remains intact until each replacement is complete and verified.
 
 ## Baseline
 
-Inventory from the `blocklauncher-base` branch:
+Inventory from `blocklauncher-base`:
 
 | Area | Rust source files |
 |---|---:|
@@ -15,63 +15,56 @@ Inventory from the `blocklauncher-base` branch:
 | Other Rust sources | 37 |
 | **Total** | **1,116** |
 
-The repository also contains Cargo manifests and lockfiles. Replacing only the top-level manifest is not sufficient: every crate dependency and build script must be replaced or removed after its functionality has a .NET equivalent.
+The reference tree also has 25 Cargo manifests, 2 lockfiles and a Tauri configuration. Deleting these before porting their functionality would break the project.
 
-## Target architecture
+## Target .NET architecture
 
-- **BlockLauncher.Desktop** — .NET desktop host (WebView2), lifecycle, window integration, IPC bridge.
-- **BlockLauncher.Core** — launcher domain, instances, profiles/content sets, settings, auth orchestration and launch workflow.
-- **BlockLauncher.Storage** — SQLite persistence and schema compatibility with existing user data.
-- **BlockLauncher.Minecraft** — version metadata, Java runtime management, downloads, libraries, assets and launch argument construction.
-- **BlockLauncher.Loaders** — Fabric, Forge, NeoForge and Quilt installation and metadata.
+- **BlockLauncher.Desktop** — WebView2 host, lifecycle, window integration and IPC.
+- **BlockLauncher.Core** — launcher domain, instance/content models, settings, auth and launch orchestration.
+- **BlockLauncher.Storage** — SQLite persistence and compatibility with existing user data.
+- **BlockLauncher.Minecraft** — version metadata, Java runtime, downloads, libraries, assets and process launch.
+- **BlockLauncher.Loaders** — Fabric, Forge, NeoForge and Quilt installers.
 - **BlockLauncher.Networking** — HTTP, API clients, retries, caching and download scheduling.
-- **BlockLauncher.Backend** — ASP.NET Core replacement for the Rust Labrinth service, if the backend is part of the deliverable.
+- **BlockLauncher.Backend** — ASP.NET Core replacement for Labrinth if the backend is included in the deliverable.
 - **BlockLauncher.Shared** — DTOs, serialization contracts and shared primitives.
 
-The existing Vue/TypeScript UI can remain while the Tauri/Rust host is replaced by the .NET desktop host. Frontend IPC calls will need a compatibility bridge.
+The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replaced with a .NET-compatible bridge.
 
-## Migration order
+## Implemented in this branch
 
-1. **Persistence and domain** — finish the instance model, SQLite adapters, content sets, links, groups, launch overrides, synced preferences and migrations.
-2. **Minecraft runtime** — version manifest, Java discovery/download, asset and library downloads, classpath and launch process.
-3. **Mod loaders** — loader metadata and installers for Fabric, Forge, NeoForge and Quilt.
-4. **Authentication and APIs** — Microsoft/Xbox/Minecraft auth, Modrinth APIs, networking, cache and error handling.
-5. **Desktop integration** — WebView2 host, IPC commands/events, filesystem watcher, process management, settings and OS integration.
-6. **Backend** — port Labrinth Rust services and persistence to ASP.NET Core, unless deployment will continue using an external hosted API.
-7. **Build and packaging** — replace Tauri/Cargo build, CI, installers, updater and platform-specific packaging with .NET tooling.
-8. **Removal** — remove Rust crates, Cargo manifests, Rust build scripts and Rust CI only after parity tests pass.
-
-## Current implementation
-
-Implemented in this branch:
-- .NET 8 core project with SQLite provider.
-- Instance path repository contract and safe path resolution.
+- .NET 8 solution scaffold with Core, Shared, Storage, Minecraft, Loaders, Networking, Backend and Desktop projects.
 - Instance record and repository contract.
+- Guarded instance path resolution.
 - SQLite CRUD adapter for the base `instances` table.
+- Content-set model with storage enums verified against upstream Rust source.
+- SQLite content-set adapter: insert, get by ID and list by instance.
+- Content source kinds and statuses match the upstream Rust definitions:
+  `local`, `modrinth_modpack`, `server_project`, `modrinth_hosting`, `imported_modpack`, `shared_instance`; statuses `available`, `installing`, `stale`, `missing_files`.
 
-Not yet ported:
-- Full transactional instance creation and associated rows.
-- Remaining instance metadata/content-set models and adapters.
-- Minecraft runtime, loaders, authentication, API/networking, desktop host and backend.
-- Build/packaging pipeline.
+The content-set adapter uses the existing schema and does not create or alter tables. It is not yet a full instance-creation workflow: links, groups, launch overrides, default sync preferences, filesystem watcher and reconciliation are not yet ported.
+
+## Remaining migration
+
+1. Finish instance persistence: links, groups, icon config, launch overrides, sync preferences, metadata reads and transactional creation/removal.
+2. Port content files, content entries, update checks, file watcher and content synchronization.
+3. Port Minecraft version metadata, Java discovery/download, libraries/assets and launch process.
+4. Port Fabric, Forge, NeoForge and Quilt installers.
+5. Port Microsoft/Xbox/Minecraft authentication and Modrinth API/networking behavior.
+6. Replace Tauri lifecycle and IPC with the .NET desktop host and preserve the Vue UI.
+7. Port Labrinth backend services to ASP.NET Core if required.
+8. Replace CI, installers, updater and packaging.
+9. Remove Rust/Cargo only after parity tests pass and clean .NET-only builds succeed.
 
 ## Acceptance criteria before deleting Rust
 
 - Existing launcher data opens without destructive schema changes.
 - Every supported operation has a .NET implementation and parity tests.
-- Existing instance, content-set, link and launch settings survive upgrade.
-- Minecraft launches successfully for Vanilla and each supported loader.
+- Instance, content-set, link and launch settings survive upgrades.
+- Vanilla and each supported loader launch successfully.
 - UI IPC commands/events have equivalent behavior.
 - CI builds and packages without Rust/Cargo installed.
-- A clean checkout can restore and build using the documented .NET toolchain only.
+- A clean checkout restores and builds using the documented .NET toolchain only.
 
 ## Policy
 
-Do not delete or rename Rust files during the port. Do not claim a subsystem is migrated until its C# implementation builds and its behavior has been tested. Keep the original branch as the reference and rollback point.
-
-
-## Cargo/build inventory
-
-The reference tree contains 25 `Cargo.toml` manifests and 2 `Cargo.lock` files, plus a Tauri configuration at `apps/app/tauri.conf.json`. These are still present in the reference code. The .NET solution scaffold now has projects for Core, Shared, Storage, Minecraft, Loaders, Networking, Backend and Desktop.
-
-Creating these projects does not mean the Rust crates have already been ported. Each crate's behavior and dependencies still need an implementation or a deliberate replacement before its manifest can be removed.
+Do not delete or rename Rust files during the port. Do not claim a subsystem is migrated until its C# implementation builds and behavior is tested. Keep the original branch as the reference and rollback point.
