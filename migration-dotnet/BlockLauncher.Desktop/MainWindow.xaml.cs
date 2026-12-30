@@ -78,7 +78,7 @@ public partial class MainWindow : Window
                       uri.Host.Equals("tauri.localhost", StringComparison.OrdinalIgnoreCase) ||
                       string.Equals(uri.GetLeftPart(UriPartial.Authority), allowedFrontendOrigin, StringComparison.OrdinalIgnoreCase);
 
-        if (!allowed && uri.Scheme != Uri.UriSchemeAbout)
+        if (!allowed && !uri.Scheme.Equals("about", StringComparison.OrdinalIgnoreCase))
             e.Cancel = true;
     }
 
