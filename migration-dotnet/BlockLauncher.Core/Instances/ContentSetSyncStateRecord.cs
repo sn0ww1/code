@@ -1,8 +1,5 @@
 namespace BlockLauncher.Core.Instances;
 
-public enum ContentSetSyncProvider { SharedInstance }
-public enum ContentSetSyncStatus { Unknown, UpToDate, UpdateAvailable, Applying, Stale, NotReady, Error }
-
 public static class ContentSetSyncStorageValues
 {
     public static string ToStorage(this ContentSetSyncProvider value) => value switch
