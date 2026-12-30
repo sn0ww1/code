@@ -1,0 +1,3 @@
+using System.IO.Compression;using System.Text.Json;
+namespace BlockLauncher.Loaders.NeoForge;
+public sealed class NeoForgeInstallProfileReader { public async Task<JsonDocument> ReadAsync(string jar,CancellationToken ct=default){using var zip=ZipFile.OpenRead(jar);var entry=zip.GetEntry("install_profile.json")??throw new InvalidDataException("NeoForge installer profile missing.");await using var stream=entry.Open();return await JsonDocument.ParseAsync(stream,cancellationToken:ct);} }
