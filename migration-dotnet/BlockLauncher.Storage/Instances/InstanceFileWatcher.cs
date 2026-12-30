@@ -28,7 +28,7 @@ public sealed class InstanceFileWatcher : IAsyncDisposable
         _pump = PumpAsync(_stop.Token);
     }
 
-    public event EventHandler<IReadOnlyList<InstanceFileChange>>? ChangesReady;
+    public event Action<IReadOnlyList<InstanceFileChange>>? ChangesReady;
 
     public void Watch(string instanceId, string instanceDirectory)
     {
@@ -88,7 +88,7 @@ public sealed class InstanceFileWatcher : IAsyncDisposable
 
                 var batch = pending.Values.ToArray();
                 pending.Clear();
-                if (batch.Length > 0) ChangesReady?.Invoke(this, batch);
+                if (batch.Length > 0) ChangesReady?.Invoke(batch);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
