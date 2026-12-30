@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderInstallRequest(LoaderKind Loader,string MinecraftVersion,string? LoaderVersion,string GameDirectory);
