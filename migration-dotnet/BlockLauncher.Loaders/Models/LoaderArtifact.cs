@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderArtifact(string Name,Uri Url,string RelativePath,string? Sha1=null,long? Size=null);
