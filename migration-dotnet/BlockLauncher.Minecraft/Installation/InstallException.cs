@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed class InstallException : Exception { public InstallStage Stage {get;} public InstallException(InstallStage stage,string message,Exception? inner=null):base(message,inner)=>Stage=stage; }
