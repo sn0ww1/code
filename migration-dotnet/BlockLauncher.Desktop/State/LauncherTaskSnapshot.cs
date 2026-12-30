@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.State;
+public sealed record LauncherTaskSnapshot(Guid Id,string Title,TaskStatus Status,double Progress,string? Detail,DateTimeOffset StartedAt,DateTimeOffset? FinishedAt);
