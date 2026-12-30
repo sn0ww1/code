@@ -1,1 +1,1 @@
-namespace BlockLauncher.Loaders.Forge; public sealed record ForgeVersion(string MinecraftVersion,string ForgeVersion,bool Recommended);
+namespace BlockLauncher.Loaders.Forge; public sealed record ForgeVersion(string MinecraftVersion,string Version,bool Recommended);
