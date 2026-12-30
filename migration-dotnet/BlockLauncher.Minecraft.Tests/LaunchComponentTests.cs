@@ -113,4 +113,50 @@ public sealed class LaunchComponentTests
             Directory.Delete(root, recursive: true);
         }
     }
+    [Fact]
+    public void LaunchCoordinator_RejectsProfileWithoutMainClass()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "blocklauncher-tests-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var executable = Path.Combine(root, OperatingSystem.IsWindows() ? "java.exe" : "java");
+        File.WriteAllText(executable, string.Empty);
+        try
+        {
+            var request = new LaunchRequest(root, "1.21.1", executable, 512, 2048,
+                Array.Empty<string>(), new Dictionary<string, string>());
+            var profile = new LaunchProfile("test", root, root, "index", "1.21.1", "",
+                new[] { Path.Combine(root, "client.jar") }, Array.Empty<string>());
+
+            Assert.Throws<LaunchException>(() => new LaunchCoordinator().Start(
+                request, profile, new Dictionary<string, string>()));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void LaunchCoordinator_RejectsEmptyClasspath()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "blocklauncher-tests-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var executable = Path.Combine(root, OperatingSystem.IsWindows() ? "java.exe" : "java");
+        File.WriteAllText(executable, string.Empty);
+        try
+        {
+            var request = new LaunchRequest(root, "1.21.1", executable, 512, 2048,
+                Array.Empty<string>(), new Dictionary<string, string>());
+            var profile = new LaunchProfile("test", root, root, "index", "1.21.1", "net.minecraft.client.main.Main",
+                Array.Empty<string>(), Array.Empty<string>());
+
+            Assert.Throws<LaunchException>(() => new LaunchCoordinator().Start(
+                request, profile, new Dictionary<string, string>()));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
 }
