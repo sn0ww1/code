@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record ArtifactDownloadPlan(Uri Uri,string Destination,string? Sha1,long? Size,bool IsOptional=false);
