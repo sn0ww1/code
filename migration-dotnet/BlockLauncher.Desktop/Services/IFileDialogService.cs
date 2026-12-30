@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Services;
+public interface IFileDialogService { Task<string?> PickFileAsync(string filter,CancellationToken ct=default);Task<string?> PickFolderAsync(CancellationToken ct=default); }
