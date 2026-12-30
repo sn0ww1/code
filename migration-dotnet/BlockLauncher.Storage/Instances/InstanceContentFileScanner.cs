@@ -46,15 +46,9 @@ public sealed class InstanceContentFileScanner
 
             var folderInfo = new DirectoryInfo(folderPath);
             var hasLinkedParent = linkedInstance || (folderInfo.Attributes & FileAttributes.ReparsePoint) != 0;
-            if (hasLinkedParent)
-                continue; // Avoid traversing an external linked directory.
-
             foreach (var file in Directory.EnumerateFiles(folderPath, "*", SearchOption.TopDirectoryOnly))
             {
                 var info = new FileInfo(file);
-                if ((info.Attributes & FileAttributes.ReparsePoint) != 0)
-                    continue;
-
                 var fileName = info.Name;
                 if (!IsScannable(type, fileName))
                     continue;
@@ -64,7 +58,8 @@ public sealed class InstanceContentFileScanner
                 var cacheInput = $"{info.Length}\n{modifiedNs}\n{instanceRelativePath}/{relative}";
                 var key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(cacheInput))).ToLowerInvariant();
                 files.Add(new(relative, fileName, !fileName.EndsWith(".disabled", StringComparison.Ordinal),
-                    checked((ulong)info.Length), key, false, hasLinkedParent));
+                    checked((ulong)info.Length), key,
+                    (info.Attributes & FileAttributes.ReparsePoint) != 0, hasLinkedParent));
             }
         }
 
