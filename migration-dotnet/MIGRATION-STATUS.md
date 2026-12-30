@@ -6,3 +6,12 @@ namespace BlockLauncher.Minecraft.Installation; public static class InstallValid
 - Added Mojang metadata client and version/asset/library resolution helpers, platform/native and library-rule handling.
 - Added Java runtime, launch process/output/environment/argument helpers, plus installation stage/progress/request/result/failure models and atomic install-manifest storage.
 - The new files are foundational implementations and domain contracts; full installer orchestration, loader installation (Fabric/Forge/NeoForge/Quilt), Microsoft auth, and integration into the desktop UI remain outstanding. Build/tests have not been run, so compilation and API parity are not claimed.
+
+
+### Loader migration batch (70 C# files added in this iteration)
+
+- Added loader abstraction contracts, version/compatibility models, metadata HTTP helper, profile writer, loader registry and installation coordinator.
+- Added metadata providers for Fabric, Forge promotions, NeoForge Maven metadata and Quilt; added loader-specific version/profile/library models and parsers.
+- Added shared installation planning, version selection/cache, artifact path and integrity checks, installation locking, manifest writing, cleanup and state/logging models.
+- Important limitation: Fabric/Quilt profile writing is a first-pass profile skeleton; Forge and NeoForge currently have metadata/model foundations rather than complete installer execution. The loader-specific installers do not yet resolve and download every transitive library/native artifact. Do not treat this as full parity with the Rust implementation.
+- No .NET build or automated tests have been run in this environment.
