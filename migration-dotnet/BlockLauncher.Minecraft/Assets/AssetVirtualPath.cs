@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public static class AssetVirtualPath { public static string Resolve(string name){if(string.IsNullOrWhiteSpace(name)||name.Contains('\0')||Path.IsPathRooted(name))throw new ArgumentException("Invalid asset name.",nameof(name));var parts=name.Replace('\\','/').Split('/');if(parts.Any(p=>p is ".." or "." or ""))throw new ArgumentException("Invalid asset path.",nameof(name));return Path.Combine(parts);} }
