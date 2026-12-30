@@ -1,0 +1,3 @@
+using System.Text.Json.Serialization;
+namespace BlockLauncher.Minecraft.Metadata;
+public sealed record VersionEntry([property: JsonPropertyName("id")] string Id,[property: JsonPropertyName("type")] string Type,[property: JsonPropertyName("url")] Uri Url,[property: JsonPropertyName("time")] DateTimeOffset Time,[property: JsonPropertyName("releaseTime")] DateTimeOffset ReleaseTime,[property: JsonPropertyName("sha1")] string Sha1,[property: JsonPropertyName("complianceLevel")] int ComplianceLevel = 0);
