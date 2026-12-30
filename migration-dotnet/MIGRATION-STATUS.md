@@ -80,6 +80,14 @@ Workflow запускается на push/PR в рабочую ветку и в�
 - В SQLite instance repositories заменены ошибочные вызовы enum-конвертеров на явные storage mappings.
 - Для WPF/WebView2 добавлен ограниченный read-only bridge с проверкой источника сообщения.
 
+## Последние изменения launch pipeline
+
+- `LaunchProcess` теперь непрерывно читает stdout/stderr параллельно, чтобы избежать блокировки Java-процесса при заполнении pipe buffers; строки выдаются через `OutputReceived`.
+- `LaunchTokenReplacer` исправлен: поддерживает стандартные `${name}` и `{name}` placeholders, не меняет неизвестные токены.
+- `LaunchValidation` проверяет наличие instance directory и Java executable, диапазон памяти и содержимое environment.
+- `JavaProcessStartInfo` проверяет executable, рабочую папку, аргументы и имена environment variables; аргументы передаются через `ProcessStartInfo.ArgumentList`, без shell parsing.
+- CI для `a487b7a` дошёл до restore; этот запуск был отменён следующим push. Последующий запуск для `08f3d57` ещё выполняется/ожидает завершения. Изменение `c99e2dc` — новее него, поэтому его компиляция пока не подтверждена.
+
 ## Что остаётся сделать
 
 1. Завершить текущий CI build и исправить оставшиеся ошибки компиляции.
