@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public sealed record Pagination(int Offset,int Limit,int Total) { public int NextOffset=>Math.Min(Total,checked(Offset+Limit)); public bool HasNext=>NextOffset<Total; }
