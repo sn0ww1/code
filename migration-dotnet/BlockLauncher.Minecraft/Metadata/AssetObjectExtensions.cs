@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public static class AssetObjectExtensions { public static string GetObjectPath(this AssetObject asset){if(!ManifestValidation.IsSha1(asset.Hash))throw new InvalidDataException("Invalid asset hash.");return Path.Combine("objects",asset.Hash[..2],asset.Hash);} }
