@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public sealed record VersionSelection(string VersionId,VersionKind Kind,bool IsLatest);
