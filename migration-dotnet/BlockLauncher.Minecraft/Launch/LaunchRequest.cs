@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Launch;
+public sealed record LaunchRequest(string InstancePath,string VersionId,string JavaExecutable,int MinimumMemoryMb,int MaximumMemoryMb,IReadOnlyList<string> ExtraArguments,IReadOnlyDictionary<string,string> Environment);
