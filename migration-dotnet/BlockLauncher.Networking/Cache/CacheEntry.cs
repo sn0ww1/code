@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Cache;
+public sealed record CacheEntry<T>(T Value,DateTimeOffset StoredAt,DateTimeOffset ExpiresAt,string? EntityTag=null,string? LastModified=null) { public bool IsExpired(DateTimeOffset now)=>now>=ExpiresAt; }
