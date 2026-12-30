@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallFailure(InstallStage Stage,string Message,Exception? Exception=null);
