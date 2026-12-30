@@ -1,0 +1,3 @@
+using System.Diagnostics;
+namespace BlockLauncher.Minecraft.Runtime;
+public sealed class JavaRuntimeProbe { public async Task<Version?> GetVersionAsync(string executable,CancellationToken ct=default){var psi=new ProcessStartInfo(executable,"-version"){UseShellExecute=false,RedirectStandardError=true,RedirectStandardOutput=true,CreateNoWindow=true};using var p=Process.Start(psi)??throw new InvalidOperationException("Could not start Java.");var error=p.StandardError.ReadToEndAsync(ct);var output=p.StandardOutput.ReadToEndAsync(ct);await p.WaitForExitAsync(ct);return JavaRuntimeVersionParser.Parse(await error+"\n"+await output);} }
