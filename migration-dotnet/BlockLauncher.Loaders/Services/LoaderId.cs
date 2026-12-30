@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public static class LoaderId { public static string Create(LoaderKind kind,string minecraft,string loader)=>$"{minecraft}-{kind.ToString().ToLowerInvariant()}-{loader}"; }
