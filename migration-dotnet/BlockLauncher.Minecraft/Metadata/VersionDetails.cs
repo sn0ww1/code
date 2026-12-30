@@ -1,0 +1,3 @@
+using System.Text.Json.Serialization;
+namespace BlockLauncher.Minecraft.Metadata;
+public sealed record VersionDetails([property: JsonPropertyName("id")] string Id,[property: JsonPropertyName("type")] string Type,[property: JsonPropertyName("mainClass")] string MainClass,[property: JsonPropertyName("minecraftArguments")] string? LegacyArguments,[property: JsonPropertyName("arguments")] VersionArguments? Arguments,[property: JsonPropertyName("assetIndex")] AssetIndexReference AssetIndex,[property: JsonPropertyName("assets")] string Assets,[property: JsonPropertyName("downloads")] VersionDownloads Downloads,[property: JsonPropertyName("libraries")] IReadOnlyList<LibraryDefinition> Libraries,[property: JsonPropertyName("javaVersion")] JavaVersionRequirement? JavaVersion);
