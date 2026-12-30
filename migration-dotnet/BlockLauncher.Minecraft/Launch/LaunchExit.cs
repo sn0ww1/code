@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record LaunchExit(int ExitCode,DateTimeOffset StartedAt,DateTimeOffset ExitedAt,string? Error){public TimeSpan Runtime=>ExitedAt-StartedAt;}
