@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public static class LoaderInstallResultValidator { public static void Validate(LoaderInstallResult result){if(string.IsNullOrWhiteSpace(result.VersionId)||!Directory.Exists(result.VersionDirectory))throw new InvalidDataException("Loader installer did not produce a valid version directory.");} }
