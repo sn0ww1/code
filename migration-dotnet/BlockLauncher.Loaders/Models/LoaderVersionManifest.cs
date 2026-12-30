@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderVersionManifest(string MinecraftVersion,IReadOnlyList<LoaderVersion> Versions);
