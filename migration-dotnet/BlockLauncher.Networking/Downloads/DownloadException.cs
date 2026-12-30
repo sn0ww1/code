@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Downloads;
+public sealed class DownloadException : IOException { public Uri SourceUri {get;} public DownloadException(Uri uri,string message,Exception? inner=null):base(message,inner){SourceUri=uri;} }
