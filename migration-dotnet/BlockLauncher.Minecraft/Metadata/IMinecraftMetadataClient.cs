@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public interface IMinecraftMetadataClient { Task<VersionManifest> GetVersionManifestAsync(CancellationToken ct=default); Task<VersionDetails> GetVersionDetailsAsync(VersionEntry version,CancellationToken ct=default); Task<AssetIndex> GetAssetIndexAsync(AssetIndexReference reference,CancellationToken ct=default); }
