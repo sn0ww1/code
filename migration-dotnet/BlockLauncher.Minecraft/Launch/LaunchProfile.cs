@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Launch;
+public sealed record LaunchProfile(string Name,string GameDirectory,string AssetsDirectory,string AssetIndex,string VersionName,string MainClass,IReadOnlyList<string> ClassPath,IReadOnlyList<string> Arguments);
