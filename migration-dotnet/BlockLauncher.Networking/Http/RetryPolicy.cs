@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public sealed record RetryPolicy(int MaximumAttempts,TimeSpan InitialDelay,TimeSpan MaximumDelay,double BackoffFactor=2.0,bool RetryOnServerErrors=true) { public static RetryPolicy Default {get;}=new(4,TimeSpan.FromMilliseconds(400),TimeSpan.FromSeconds(8)); }
