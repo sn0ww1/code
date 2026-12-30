@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public static class JavaVersionCompatibility { public static bool IsCompatible(JavaRuntimeInfo runtime,int requiredMajor)=>runtime.MajorVersion>=requiredMajor; }
