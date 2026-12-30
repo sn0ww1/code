@@ -48,6 +48,7 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 - Minecraft content filesystem scanner: discovers supported JAR/ZIP files in mods, datapacks, resourcepacks and shaderpacks, tracks disabled suffixes, and rejects paths outside the instances root.
 - Debounced instance filesystem watcher: watches registered instance directories recursively, batches create/change/delete/rename/error notifications, and supports clean unregistration/disposal.
 - Content lock repository: lists, queries, acquires and releases SQLite locks for instance content files.
+- Content synchronization persistence: completed applied backtrack-version storage and explicit deletion of remote references, sync state and update-check records.
 - Per-instance sync-preference repository: list, set and initialize defaults from the existing `sync_feature_settings` table, matching the Rust SQL behavior.
 - Content source kinds and statuses match the upstream Rust definitions:
   `local`, `modrinth_modpack`, `server_project`, `modrinth_hosting`, `imported_modpack`, `shared_instance`; statuses `available`, `installing`, `stale`, `missing_files`.
