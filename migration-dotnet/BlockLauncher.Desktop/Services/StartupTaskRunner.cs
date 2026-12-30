@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Services;
+public sealed class StartupTaskRunner(IEnumerable<IStartupTask> tasks){public async Task RunAsync(CancellationToken ct=default){foreach(var task in tasks.OrderBy(x=>x.Order)){ct.ThrowIfCancellationRequested();await task.ExecuteAsync(ct);}}}
