@@ -1,0 +1,5 @@
+namespace BlockLauncher.Minecraft.Assets;
+public sealed class AssetResourceCopier
+{
+ public async Task CopyAsync(string objectsRoot,string resourcesRoot,string logicalName,string hash,CancellationToken ct=default){var source=Path.Combine(objectsRoot,AssetObjectPath.FromHash(hash));var relative=AssetVirtualPath.Resolve(logicalName);var dest=Path.GetFullPath(Path.Combine(resourcesRoot,relative));var root=Path.GetFullPath(resourcesRoot);if(!dest.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Resource path escaped root.");Directory.CreateDirectory(Path.GetDirectoryName(dest)!);await using var input=File.OpenRead(source);await using var output=new FileStream(dest,FileMode.Create,FileAccess.Write,FileShare.None,81920,true);await input.CopyToAsync(output,ct);}
+}
