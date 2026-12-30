@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record LaunchProgress(string Stage,int Completed,int Total,string? Detail=null) { public double? Fraction=>Total>0?Math.Clamp((double)Completed/Total,0,1):null; }
