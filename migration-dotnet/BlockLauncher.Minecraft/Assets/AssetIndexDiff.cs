@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public sealed record AssetIndexDiff(IReadOnlyList<AssetObjectReference> Added,IReadOnlyList<AssetObjectReference> Removed,IReadOnlyList<AssetObjectReference> Changed);
