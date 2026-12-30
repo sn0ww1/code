@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallCancellation(DateTimeOffset RequestedAt,string Reason);
