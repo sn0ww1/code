@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Launch;
+public sealed record LaunchEnvironment(string GameDirectory,string AssetsDirectory,string LibrariesDirectory,string NativesDirectory,string VersionId,string LauncherName,string LauncherVersion);
