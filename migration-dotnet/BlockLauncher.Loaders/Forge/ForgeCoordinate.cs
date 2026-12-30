@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Forge; public sealed record ForgeCoordinate(string MinecraftVersion,string ForgeVersion) { public string FullVersion=>$"{MinecraftVersion}-{ForgeVersion}"; }
