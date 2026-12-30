@@ -2,15 +2,6 @@ namespace BlockLauncher.Core.Instances;
 
 public static class ContentRequirementStorageValues
 {
-    public static string ToStorage(this ContentRequirement value) => value switch
-    {
-        ContentRequirement.Required => "required",
-        ContentRequirement.Optional => "optional",
-        ContentRequirement.Unsupported => "unsupported",
-        ContentRequirement.Unknown => "unknown",
-        _ => throw new ArgumentOutOfRangeException(nameof(value))
-    };
-
     public static ContentRequirement Parse(string value) => value switch
     {
         "required" => ContentRequirement.Required,
