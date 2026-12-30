@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public sealed record ArtifactIntegrity(string? Sha1,long? Size) { public bool IsValid=>Size is null or >=0&&(Sha1 is null||ManifestValidation.IsSha1(Sha1)); }
