@@ -1,3 +1,3 @@
 using System.Text.RegularExpressions;
 namespace BlockLauncher.Minecraft.Runtime;
-public static partial class JavaRuntimeVersionParser { [GeneratedRegex("(?:version \\"?)(?<version>[0-9]+(?:\\.[0-9]+){0,2})",RegexOptions.IgnoreCase)]private static partial Regex VersionRegex();public static Version? Parse(string output){var match=VersionRegex().Match(output);return match.Success&&Version.TryParse(match.Groups["version"].Value,out var v)?v:null;} }
+public static partial class JavaRuntimeVersionParser { [GeneratedRegex("version \\\"?(?<version>[0-9]+(?:\\.[0-9]+){0,2})",RegexOptions.IgnoreCase)]private static partial Regex VersionRegex();public static Version? Parse(string output){var match=VersionRegex().Match(output);if(!match.Success)return null;var value=match.Groups["version"].Value;if(value.Count(c=>c=='.')==0)value+=".0";return Version.TryParse(value,out var v)?v:null;} }
