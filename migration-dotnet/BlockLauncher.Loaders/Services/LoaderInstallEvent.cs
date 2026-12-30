@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public sealed record LoaderInstallEvent(LoaderKind Loader,LoaderInstallStage Stage,DateTimeOffset At,string? Message=null);
