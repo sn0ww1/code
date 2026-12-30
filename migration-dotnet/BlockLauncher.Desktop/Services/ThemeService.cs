@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Services;
+public sealed class ThemeService: IThemeService { private string theme="system";public string CurrentTheme=>theme;public event EventHandler? ThemeChanged;public Task SetThemeAsync(string value,CancellationToken ct=default){if(value is not ("system" or "light" or "dark"))throw new ArgumentException("Unsupported theme.",nameof(value));if(theme!=value){theme=value;ThemeChanged?.Invoke(this,EventArgs.Empty);}return Task.CompletedTask;} }
