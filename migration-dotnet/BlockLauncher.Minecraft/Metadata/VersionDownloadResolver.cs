@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public static class VersionDownloadResolver { public static DownloadArtifact ResolveClient(VersionDetails details)=>details.Downloads.Client; public static DownloadArtifact? ResolveServer(VersionDetails details)=>details.Downloads.Server; }
