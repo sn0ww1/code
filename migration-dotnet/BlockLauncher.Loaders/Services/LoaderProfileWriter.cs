@@ -11,7 +11,7 @@ public sealed class LoaderProfileWriter : ILoaderProfileWriter
   var root=Path.Combine(Path.GetFullPath(gameDirectory),"versions",id); Directory.CreateDirectory(root);
   var file=Path.Combine(root,id+".json");
   var data=new {id, inheritsFrom=profile.MinecraftVersion, mainClass=profile.MainClass,
-   libraries=(profile.Libraries??Array.Empty<string>()).Select(name=>new {name}).ToArray(),
+   libraries=(profile.Libraries??Array.Empty<LoaderLibrary>()).Select(x=>new {name=x.Name,url=x.Url,downloads=new {artifact=new {url=x.Url,sha1=x.Sha1,size=x.Size}}}).ToArray(),
    arguments=new {game=profile.GameArguments,jvm=profile.JvmArguments}};
   var temp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
   try { await File.WriteAllTextAsync(temp,JsonSerializer.Serialize(data,json),ct); File.Move(temp,file,true); return file; }
