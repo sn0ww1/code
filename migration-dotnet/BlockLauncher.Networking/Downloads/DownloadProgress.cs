@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Downloads;
+public sealed record DownloadProgress(long BytesReceived,long? TotalBytes) { public double? Fraction => TotalBytes is > 0 ? Math.Clamp((double)BytesReceived/TotalBytes.Value,0,1) : null; }
