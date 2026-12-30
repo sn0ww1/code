@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderInstallProgress(LoaderInstallStage Stage,int Completed,int Total,string? Detail=null);
