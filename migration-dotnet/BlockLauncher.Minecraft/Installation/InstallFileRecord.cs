@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public sealed record InstallFileRecord(string RelativePath,long Size,string? Sha1,bool IsExecutable=false);
