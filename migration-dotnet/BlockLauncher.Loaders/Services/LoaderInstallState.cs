@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Services; public enum LoaderInstallState { Idle,Resolving,Installing,Completed,Failed,Cancelled }
