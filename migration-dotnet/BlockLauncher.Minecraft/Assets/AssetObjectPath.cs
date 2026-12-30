@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public static class AssetObjectPath { public static string FromHash(string hash){if(hash.Length!=40||!hash.All(Uri.IsHexDigit))throw new ArgumentException("Expected a SHA-1 hash.",nameof(hash));return Path.Combine(hash[..2],hash);} }
