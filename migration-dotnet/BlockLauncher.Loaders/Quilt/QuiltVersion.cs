@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Quilt; public sealed record QuiltVersion(string Version,string MinecraftVersion);
