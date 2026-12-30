@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record LaunchEvent(LaunchState State,DateTimeOffset Timestamp,string? Message=null);
