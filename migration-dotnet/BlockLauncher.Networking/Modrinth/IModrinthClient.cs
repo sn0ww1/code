@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public interface IModrinthClient { Task<Project> GetProjectAsync(string id,CancellationToken cancellationToken=default); Task<ProjectVersion> GetVersionAsync(string id,CancellationToken cancellationToken=default); Task<SearchResult<Project>> SearchProjectsAsync(SearchRequest request,CancellationToken cancellationToken=default); Task<IReadOnlyList<ProjectVersion>> GetProjectVersionsAsync(string projectId,CancellationToken cancellationToken=default); }
