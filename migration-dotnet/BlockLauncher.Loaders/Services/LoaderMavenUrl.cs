@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Services; public static class LoaderMavenUrl { public static Uri Build(string baseUrl,string group,string artifact,string version,string fileName){var relative=string.Join('/',group.Split('.').Append(artifact).Append(version).Append(fileName));return new Uri(new Uri(baseUrl.TrimEnd('/')+"/"),relative);} }
