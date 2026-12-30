@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Http;
+public static class RequestHeaders { public const string UserAgent="User-Agent"; public const string Accept="Accept"; public const string Json="application/json"; }
