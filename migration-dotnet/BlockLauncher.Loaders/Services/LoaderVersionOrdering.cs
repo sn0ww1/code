@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public static class LoaderVersionOrdering { public static IReadOnlyList<LoaderVersion> NewestFirst(IEnumerable<LoaderVersion> versions)=>versions.OrderByDescending(x=>x.Version,StringComparer.Ordinal).ToArray(); }
