@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public sealed record LoaderVersionCache(LoaderKind Loader,string MinecraftVersion,IReadOnlyList<LoaderVersion> Versions,DateTimeOffset ExpiresAt) { public bool IsExpired(DateTimeOffset now)=>now>=ExpiresAt; }
