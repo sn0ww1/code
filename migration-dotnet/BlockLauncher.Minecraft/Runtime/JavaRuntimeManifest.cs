@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Runtime;
+public sealed record JavaRuntimeManifest(string Component,string Version,string Platform,string ExecutablePath,DateTimeOffset InstalledAt,int FileCount,long TotalBytes);
