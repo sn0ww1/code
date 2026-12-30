@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthProjectSearchValidator { public static void Validate(ModrinthProjectSearchQuery q){if(q.Offset<0)throw new ArgumentOutOfRangeException(nameof(q.Offset));if(q.Limit is <1 or >100)throw new ArgumentOutOfRangeException(nameof(q.Limit));if(q.Query?.Length>256)throw new ArgumentException("Search query is too long.");if(q.Facets?.Count>32)throw new ArgumentException("Too many search facets.");} }
