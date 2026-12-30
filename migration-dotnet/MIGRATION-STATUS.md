@@ -1,49 +1,90 @@
-namespace BlockLauncher.Minecraft.Installation; public static class InstallValidation { public static void Validate(InstallRequest request){if(string.IsNullOrWhiteSpace(request.GameDirectory))throw new ArgumentException("Game directory is required.");if(!Metadata.ManifestValidation.IsSafeVersionId(request.VersionId))throw new ArgumentException("Invalid Minecraft version id.");} }
+# BlockLauncher — статус миграции Rust → C#
 
-### Minecraft/networking implementation batch
+## Текущая ветка
 
-- Added HTTP JSON client contracts and retry-aware request handling, download service contracts and streaming download implementation with SHA-1/SHA-512/size verification, Modrinth client operations for projects, versions and search.
-- Added Mojang metadata client and version/asset/library resolution helpers, platform/native and library-rule handling.
-- Added Java runtime, launch process/output/environment/argument helpers, plus installation stage/progress/request/result/failure models and atomic install-manifest storage.
-- The new files are foundational implementations and domain contracts; full installer orchestration, loader installation (Fabric/Forge/NeoForge/Quilt), Microsoft auth, and integration into the desktop UI remain outstanding. Build/tests have not been run, so compilation and API parity are not claimed.
+- Рабочая ветка: `blocklauncher-csharp-migration`.
+- Исходная ветка `blocklauncher-base` не изменяется.
+- C#-код размещён в `migration-dotnet/`.
+- Последняя проверка дерева: **504 C# файла** и **1116 Rust-файлов** во всём репозитории. Количество файлов не является процентом функциональной готовности.
 
+## Проекты .NET
 
-### Loader migration batch (70 C# files added in this iteration)
+- `BlockLauncher.Core`
+- `BlockLauncher.Shared`
+- `BlockLauncher.Storage`
+- `BlockLauncher.Minecraft`
+- `BlockLauncher.Loaders`
+- `BlockLauncher.Networking`
+- `BlockLauncher.Backend`
+- `BlockLauncher.Desktop`
 
-- Added loader abstraction contracts, version/compatibility models, metadata HTTP helper, profile writer, loader registry and installation coordinator.
-- Added metadata providers for Fabric, Forge promotions, NeoForge Maven metadata and Quilt; added loader-specific version/profile/library models and parsers.
-- Added shared installation planning, version selection/cache, artifact path and integrity checks, installation locking, manifest writing, cleanup and state/logging models.
-- Important limitation: Fabric/Quilt profile writing is a first-pass profile skeleton; Forge and NeoForge currently have metadata/model foundations rather than complete installer execution. The loader-specific installers do not yet resolve and download every transitive library/native artifact. Do not treat this as full parity with the Rust implementation.
-- No .NET build or automated tests have been run in this environment.
+Основная конфигурация — .NET 8 / C# 12. Desktop использует WPF и WebView2.
 
+## Реализованные основы
 
-## Следующий этап: Fabric profile
+### Core / Storage
+- Модели игровых экземпляров, путей и настроек.
+- SQLite repositories, content sets, links/groups, overrides, content files.
+- Состояния синхронизации, наблюдение за файлами, reconciliation и координация изменений.
 
-- Добавлена загрузка полной launcher metadata Fabric для выбранной версии.
-- Профиль Fabric теперь формируется с mainClass из официальных метаданных, а не с жёстко заданным значением.
-- В JSON профиля записываются Maven libraries и URL артефактов.
-- Добавлены разбор Maven coordinates и безопасная загрузка артефактов во временный файл с проверкой размера/SHA-1 и атомарным переносом.
-- Это ещё не полный parity: установка библиотек пока не подключена к Fabric installer как обязательный шаг; нужны дальнейшая интеграция, natives/classifiers и тесты. Сборка не запускалась.
+### Minecraft
+- Mojang metadata models/client, версии и манифесты.
+- Разбор библиотек и правил, runtime launch arguments/process helpers.
+- Базовые этапы установки, прогресс, результаты и ошибки.
+- Asset index reader/writer, планирование и скачивание asset objects, проверка SHA-1/размера, объектный store, виртуальные ресурсы и сравнение индексов.
+- Java runtime manifest, проверка файлов, скачивание, поиск исполняемого файла, выбор runtime и базовые install plan helpers.
 
+### Loaders
+- Общие loader contracts, metadata providers и install coordination.
+- Первичные модели и метаданные Fabric, Forge, NeoForge и Quilt.
+- Forge/NeoForge profile/archive readers и validators, Quilt profile builder.
+- Maven coordinate/path helpers и артефактные модели.
 
-### Дополнительная партия: 100 C# файлов
+**Ограничения:** полноценная установка всех четырёх загрузчиков ещё не завершена. В частности, выполнение Forge processors, полный NeoForge installer pipeline, разрешение и загрузка всех транзитивных библиотек/natives и end-to-end проверка остаются задачами.
 
-- Добавлены модели и утилиты для Minecraft assets: asset index, безопасные пути объектов, проверка SHA-1 формата, прогресс и виртуализация ресурсов.
-- Добавлены модели Java runtime: платформа, описание файлов runtime, запрос/результат установки и прогресс.
-- Расширен слой Modrinth: модели выдачи поиска, детали проекта и версии, зависимости, файлы, фильтры, профиль пользователя и лимиты API.
-- Расширены контракты управления экземплярами: группы, фильтрация/сортировка, клонирование, перенос, восстановление и резервное копирование.
-- Добавлены backend API DTO: ответы/ошибки/пагинация, health, релизы/обновления, объявления, отчёты и совместные экземпляры.
-- Добавлены desktop settings store/validation и состояния навигации, уведомлений, задач, discovery и вкладок экземпляра.
-- Исправлены три ошибки в новых типах (переключение выбора экземпляра, определение платформы Java и enum статуса версии).
-- Это в основном модели и контракты, а не 100 законченных функций. Сборка и тесты не запускались; совместимость с Rust и интеграция с UI не подтверждены.
+### Networking / Modrinth
+- HTTP JSON/download helpers, retry-aware request handling и контроль целостности скачиваний.
+- Modrinth project/version/search models и client operations.
+- Search facets, фильтрация версий, dependency graph/resolution, cache keys/policy и install selection validation.
 
+### Backend
+- Добавлен запускаемый ASP.NET Core host (`Program.cs`).
+- Добавлены health/status/version/feature endpoints.
+- Добавлена базовая update-check заглушка, которая честно сообщает об отсутствии release feed.
+- Feature flags для не реализованных функций по умолчанию выключены.
+- Instance sharing, content sync, telemetry, news feed и release feed не перенесены в полноценный рабочий backend.
 
-### Следующая партия: ещё 100 C# файлов
+### Desktop
+- Добавлена WPF application entry point и главное окно с WebView2.
+- Окно может загрузить локальный `wwwroot/index.html` или URL из `BLOCKLAUNCHER_FRONTEND_URL`.
+- Если frontend не собран/не подключён, показывается стартовая страница с пояснением.
+- Добавлена базовая обработка WebView2 сообщений, но привилегированный host bridge намеренно не открыт: перед доступом к файлам/процессам нужны валидируемые команды и ограничения безопасности.
 
-- Реализован базовый конвейер Minecraft assets: чтение/запись asset index, планирование и параллельная загрузка объектов, проверка SHA-1 и размера, кэширование объектов по хешу, сравнение индексов и копирование виртуальных ресурсов.
-- Добавлены Java runtime installer services: проверка путей/метаданных, загрузка файлов с контрольной суммой, атомарное размещение, манифест установки, поиск и проверка установленной Java.
-- Расширен Modrinth слой: построение поисковых запросов/facets, фильтрация версий, проверка install selection, порядок зависимостей и API URI helpers.
-- Добавлен desktop service слой: навигация, темы, локализация, startup/shutdown tasks, команды, уведомления и задачи UI.
-- Добавлены основы чтения installer archives и проверки install profiles Forge/NeoForge, а также Quilt profile builder. Выполнение Forge processors и полная установка NeoForge ещё не реализованы.
-- Исправлены найденные при просмотре новые несоответствия типов и namespaces. При этом проект не собирался: возможные ошибки компиляции и runtime поведения ещё не исключены.
-- Новая партия содержит 100 C# файлов; суммарно в ветке сейчас 501 C# и 1116 Rust файлов. Количество файлов не равно проценту функционального переноса.
+## Автоматическая сборка
+
+Добавлен workflow `.github/workflows/dotnet-migration-build.yml`:
+- Windows runner;
+- .NET 8 SDK;
+- restore/build Desktop и его project references;
+- restore/build Backend.
+
+Workflow запускается на push/PR в рабочую ветку и вручную. Последние запуски на момент обновления этого файла ещё выполнялись; их результат не считается успешным до появления итогового статуса GitHub Actions.
+
+## Что остаётся сделать
+
+1. Получить и исправить все ошибки, выявленные CI build.
+2. Создать тестовые проекты и unit/integration tests для ключевых сервисов.
+3. Завершить Minecraft installation pipeline: version manifest → libraries/assets → natives → Java runtime → launch.
+4. Довести Fabric/Forge/NeoForge/Quilt до полноценной установки и проверки запуска.
+5. Перенести Microsoft account authentication и безопасный token lifecycle.
+6. Подключить Vue frontend к WebView2 host bridge и реализовать ограниченный набор команд.
+7. Перенести оставшуюся backend business logic и API routes с сохранением совместимости.
+8. Сравнить поведение C# реализации с Rust-источником и только после подтверждения parity удалять Rust/Cargo из рабочей ветки.
+
+## Правила готовности
+
+- Не считать модели и интерфейсы полноценной реализацией.
+- Не удалять Rust-исходники до переноса и проверки их функциональности.
+- Не объявлять сборку успешной без успешного CI/local build.
+- Не включать feature flags для функций, которые фактически не работают.
+- Сохранять GPL-3.0-only notices и upstream license requirements.
