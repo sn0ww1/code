@@ -65,7 +65,7 @@ public sealed class SqliteContentMutationRepository : IContentMutationRepository
                     INSERT INTO instance_content_entries(id,instance_id,content_set_id,file_id,project_type,project_id,version_id,
                         source_kind,server_requirement,client_requirement,enabled,added_at,modified_at)
                     VALUES($entry,$instance,$set,$file,$type,$project,$version,$source,'unknown','unknown',$enabled,$added,$modified)
-                    ON CONFLICT(id) DO UPDATE SET file_id=excluded.file_id,project_type=excluded.project_type,
+                    ON CONFLICT(content_set_id,file_id) WHERE file_id IS NOT NULL DO UPDATE SET project_type=excluded.project_type,
                         project_id=excluded.project_id,version_id=excluded.version_id,source_kind=excluded.source_kind,
                         enabled=excluded.enabled,modified_at=excluded.modified_at;
                     """, cancellationToken,
