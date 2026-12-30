@@ -50,6 +50,7 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 - Content lock repository: lists, queries, acquires and releases SQLite locks for instance content files.
 - Content synchronization persistence: completed applied backtrack-version storage and explicit deletion of remote references, sync state and update-check records.
 - Per-instance sync-preference repository: list, set and initialize defaults from the existing `sync_feature_settings` table, matching the Rust SQL behavior.
+- Ported 12 additional domain-model files from `packages/app-lib/src/state/instances/model`: content requirement/source/status and sync enums with strict storage parsers, synced-option definitions, canonical game-option values, stored option/preference records, install candidate/target DTOs, content manifests and shared-instance roles. These are domain models; their JSON converters and full workflow wiring remain to be implemented.
 - Content source kinds and statuses match the upstream Rust definitions:
   `local`, `modrinth_modpack`, `server_project`, `modrinth_hosting`, `imported_modpack`, `shared_instance`; statuses `available`, `installing`, `stale`, `missing_files`.
 
