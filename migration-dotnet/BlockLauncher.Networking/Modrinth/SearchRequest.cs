@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record SearchRequest(string Query,int Offset=0,int Limit=20,string? ProjectType=null,IReadOnlyList<string>? Loaders=null,IReadOnlyList<string>? GameVersions=null);
