@@ -1,0 +1,3 @@
+using System.IO.Compression;using System.Text.Json;
+namespace BlockLauncher.Loaders.Forge;
+public sealed class ForgeVersionJsonReader { public async Task<JsonDocument?> ReadAsync(string installerJar,CancellationToken ct=default){using var archive=ZipFile.OpenRead(installerJar);var entry=archive.GetEntry("version.json");if(entry is null)return null;await using var stream=entry.Open();return await JsonDocument.ParseAsync(stream,cancellationToken:ct);} }
