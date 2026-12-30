@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public static class InstallValidation { public static void Validate(InstallRequest request){if(string.IsNullOrWhiteSpace(request.GameDirectory))throw new ArgumentException("Game directory is required.");if(!Metadata.ManifestValidation.IsSafeVersionId(request.VersionId))throw new ArgumentException("Invalid Minecraft version id.");} }
