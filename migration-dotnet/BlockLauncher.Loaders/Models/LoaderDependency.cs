@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderDependency(string Coordinate,string? Sha1=null,bool IsNative=false);
