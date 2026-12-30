@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Services;
+public sealed class ShutdownTaskRunner(IEnumerable<IShutdownTask> tasks){public async Task RunAsync(CancellationToken ct=default){foreach(var task in tasks.OrderByDescending(x=>x.Order)){ct.ThrowIfCancellationRequested();await task.ExecuteAsync(ct);}}}
