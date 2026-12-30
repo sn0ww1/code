@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.State;
+public sealed class TaskCenter { private readonly object gate=new();private readonly Dictionary<Guid,LauncherTaskSnapshot> tasks=[];public event EventHandler? Changed;public void Upsert(LauncherTaskSnapshot item){lock(gate)tasks[item.Id]=item;Changed?.Invoke(this,EventArgs.Empty);}public bool Remove(Guid id){bool ok;lock(gate)ok=tasks.Remove(id);if(ok)Changed?.Invoke(this,EventArgs.Empty);return ok;}public IReadOnlyList<LauncherTaskSnapshot> Snapshot(){lock(gate)return tasks.Values.OrderByDescending(x=>x.StartedAt).ToArray();} }
