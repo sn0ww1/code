@@ -69,18 +69,22 @@ app.MapGet("/api/v1/version", () => Results.Ok(new ApiResponse<object>(new
 
 app.MapGet("/api/v1/releases/latest", () =>
     Results.NotFound(new ApiProblem(
-        "release_not_configured",
+        "about:blank",
+        "Release feed is not configured",
+        StatusCodes.Status404NotFound,
         "No release feed is configured for this backend.",
-        StatusCodes.Status404NotFound)));
+        null)));
 
 app.MapGet("/api/v1/updates/check", (string? currentVersion) =>
 {
     if (string.IsNullOrWhiteSpace(currentVersion))
     {
         return Results.BadRequest(new ApiProblem(
-            "missing_current_version",
+            "about:blank",
+            "Missing current version",
+            StatusCodes.Status400BadRequest,
             "The currentVersion query parameter is required.",
-            StatusCodes.Status400BadRequest));
+            null));
     }
 
     var result = new LauncherUpdateCheck(
@@ -97,4 +101,4 @@ app.MapGet("/api/v1/status", () => Results.Ok(new ApiResponse<IReadOnlyList<Back
 
 app.Run();
 
-public partial class Program;
+public partial class Program { }
