@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Forge; public sealed record ForgeInstallerManifest(string? Id,string? MainClass,string? Minecraft,string? Version,IReadOnlyList<ForgeLibrary> Libraries);
