@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Net.Http.Json;
 namespace BlockLauncher.Networking.Modrinth;
 public sealed class ModrinthClient : IModrinthClient {
  private readonly HttpClient _http;private readonly JsonSerializerOptions _json=new(JsonSerializerDefaults.Web);
