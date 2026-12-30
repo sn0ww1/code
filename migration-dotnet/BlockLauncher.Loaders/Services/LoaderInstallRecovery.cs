@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Services; public static class LoaderInstallRecovery { public static void RemoveTemporaryFiles(string directory){if(!Directory.Exists(directory))return;foreach(var file in Directory.EnumerateFiles(directory,"*.tmp",SearchOption.AllDirectories)){try{File.Delete(file);}catch(IOException){}}} }
