@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Fabric; public sealed record FabricLibrary(string Name,string Url,string? Md5=null);
