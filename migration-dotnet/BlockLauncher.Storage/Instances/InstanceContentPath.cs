@@ -9,9 +9,9 @@ public static class InstanceContentPath
     public static string Normalize(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        if (Path.IsPathRooted(path) || path.StartsWith('/') || path.StartsWith('\\\\'))
+        if (Path.IsPathRooted(path) || path.StartsWith('/') || path.StartsWith('\\'))
             throw new InvalidDataException("Content path must be relative.");
-        var normalized = path.Replace('\\\\', '/');
+        var normalized = path.Replace('\\', '/');
         var parts = normalized.Split('/', StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length != 2 || parts.Any(p => p is "." or ".." || p.Contains(':')))
             throw new InvalidDataException("Content path must be a file directly inside a managed content folder.");
