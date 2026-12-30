@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Metadata; public sealed record VersionManifestCache(VersionManifest Manifest,DateTimeOffset RetrievedAt,DateTimeOffset ExpiresAt) { public bool IsExpired(DateTimeOffset now)=>now>=ExpiresAt; }
