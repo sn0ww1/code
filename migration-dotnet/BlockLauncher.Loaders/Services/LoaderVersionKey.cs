@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Services; public readonly record struct LoaderVersionKey(LoaderKind Loader,string MinecraftVersion,string LoaderVersion);
