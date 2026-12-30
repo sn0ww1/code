@@ -2,13 +2,6 @@ namespace BlockLauncher.Core.Instances;
 
 public static class ContentSetRemoteRefStorageValues
 {
-    public static string ToStorage(this ContentSetRemoteRefType value) => value switch
-    {
-        ContentSetRemoteRefType.SharedContentSet => "shared_content_set",
-        ContentSetRemoteRefType.HostingInstance => "hosting_instance",
-        _ => throw new ArgumentOutOfRangeException(nameof(value))
-    };
-
     public static ContentSetRemoteRefType Parse(string value) => value switch
     {
         "shared_content_set" => ContentSetRemoteRefType.SharedContentSet,
