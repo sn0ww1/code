@@ -83,6 +83,8 @@ Workflow запускается на push/PR в рабочую ветку и в�
 
 ## Последние изменения launch pipeline
 
+- Добавлен `LaunchCoordinator`: проверяет launch request/profile, формирует JVM memory/native/classpath arguments, подставляет переданные токены, добавляет пользовательские аргументы и запускает Java через shell-free `ProcessStartInfo`. Он ожидает, что загрузка библиотек/assets/natives и аутентификация уже выполнены вызывающим кодом; сам их пока не устанавливает.
+
 - Добавлен отдельный xUnit-проект `BlockLauncher.Minecraft.Tests` с проверками токенов, памяти, аргументного builder, защиты пути instance и конфигурации Java process. Workflow запускает `dotnet test`.
 
 - `LaunchProcess` теперь непрерывно читает stdout/stderr параллельно, чтобы избежать блокировки Java-процесса при заполнении pipe buffers; строки выдаются через `OutputReceived`.
