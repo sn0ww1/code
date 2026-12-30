@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public enum LaunchState { Preparing,Starting,Running,Stopping,Exited,Failed }
