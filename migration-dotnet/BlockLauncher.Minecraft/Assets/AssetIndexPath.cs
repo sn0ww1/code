@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public static class AssetIndexPath { public static string Resolve(string assetsRoot,string id)=>Path.Combine(Path.GetFullPath(assetsRoot),"indexes",Safe(id)+".json"); private static string Safe(string id)=>!string.IsNullOrWhiteSpace(id)&&id.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_' or '.')?id:throw new ArgumentException("Invalid asset index id.",nameof(id)); }
