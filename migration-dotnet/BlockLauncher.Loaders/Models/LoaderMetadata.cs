@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderMetadata(LoaderKind Loader,IReadOnlyList<LoaderVersion> Versions,DateTimeOffset RetrievedAt);
