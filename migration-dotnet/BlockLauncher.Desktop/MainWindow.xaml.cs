@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
+using System.Text.Json;
 using System.Windows;
 using Microsoft.Web.WebView2.Core;
 
@@ -8,6 +10,7 @@ namespace BlockLauncher.Desktop;
 public partial class MainWindow : Window
 {
     private bool initialized;
+    private string? allowedFrontendOrigin;
 
     public MainWindow()
     {
@@ -36,6 +39,7 @@ public partial class MainWindow : Window
             if (Uri.TryCreate(frontendUrl, UriKind.Absolute, out var remoteUri) &&
                 (remoteUri.Scheme == Uri.UriSchemeHttp || remoteUri.Scheme == Uri.UriSchemeHttps))
             {
+                allowedFrontendOrigin = remoteUri.GetLeftPart(UriPartial.Authority);
                 FrontendView.CoreWebView2.Navigate(remoteUri.ToString());
                 return;
             }
@@ -71,7 +75,8 @@ public partial class MainWindow : Window
         var allowed = uri.IsFile ||
                       uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
                       uri.Host.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
-                      uri.Host.Equals("tauri.localhost", StringComparison.OrdinalIgnoreCase);
+                      uri.Host.Equals("tauri.localhost", StringComparison.OrdinalIgnoreCase) ||
+                      string.Equals(uri.GetLeftPart(UriPartial.Authority), allowedFrontendOrigin, StringComparison.OrdinalIgnoreCase);
 
         if (!allowed && uri.Scheme != Uri.UriSchemeAbout)
             e.Cancel = true;
@@ -79,9 +84,57 @@ public partial class MainWindow : Window
 
     private void OnWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
-        // The frontend bridge is intentionally not wired to privileged operations yet.
-        // Add explicitly validated message handlers before exposing filesystem or process access.
-        Debug.WriteLine($"BlockLauncher frontend message: {e.WebMessageAsJson}");
+        if (!Uri.TryCreate(e.Source, UriKind.Absolute, out var source))
+            return;
+
+        var isTrustedSource = source.IsFile ||
+            source.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+            source.Host.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+            source.Host.Equals("tauri.localhost", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(source.GetLeftPart(UriPartial.Authority), allowedFrontendOrigin, StringComparison.OrdinalIgnoreCase);
+        if (!isTrustedSource)
+            return;
+
+        try
+        {
+            using var request = JsonDocument.Parse(e.WebMessageAsJson);
+            var root = request.RootElement;
+            if (root.ValueKind != JsonValueKind.Object ||
+                !root.TryGetProperty("type", out var typeElement) ||
+                typeElement.ValueKind != JsonValueKind.String)
+                return;
+
+            var type = typeElement.GetString();
+            var id = root.TryGetProperty("id", out var idElement) ? idElement.Clone() : (JsonElement?)null;
+            object response = type switch
+            {
+                "launcher.getVersion" => new
+                {
+                    id,
+                    ok = true,
+                    data = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0"
+                },
+                "launcher.getStatus" => new
+                {
+                    id,
+                    ok = true,
+                    data = new { state = "shell-ready", bridge = "read-only" }
+                },
+                _ => new
+                {
+                    id,
+                    ok = false,
+                    error = new { code = "unsupported_command", message = "Команда не поддерживается." }
+                }
+            };
+
+            FrontendView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(response));
+        }
+        catch (JsonException)
+        {
+            FrontendView.CoreWebView2.PostWebMessageAsJson(
+                """{"ok":false,"error":{"code":"invalid_message","message":"Некорректный JSON."}}""");
+        }
     }
 
     private void OnClosed(object? sender, EventArgs e)
