@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Installation; public interface IInstallService { Task<InstallResult> InstallAsync(InstallRequest request,IProgress<InstallProgress>? progress=null,CancellationToken ct=default); }
