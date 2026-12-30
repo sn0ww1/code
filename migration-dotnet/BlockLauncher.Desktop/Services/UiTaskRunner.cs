@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Services;
+public sealed class UiTaskRunner { private readonly SemaphoreSlim concurrency;public UiTaskRunner(int maxConcurrent=3){if(maxConcurrent<1)throw new ArgumentOutOfRangeException(nameof(maxConcurrent));concurrency=new(maxConcurrent);}public async Task RunAsync(UiTask task,CancellationToken ct=default){await concurrency.WaitAsync(ct);try{await task.Work(ct);}finally{concurrency.Release();}} }
