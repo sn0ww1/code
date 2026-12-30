@@ -67,7 +67,7 @@ public sealed class SqliteInstanceLifecycleRepository
                 command.Parameters.AddWithValue("$status", ContentSetStorageValues.ToStorage(s.Status));
                 command.Parameters.AddWithValue("$game", s.GameVersion);
                 command.Parameters.AddWithValue("$protocol", (object?)s.ProtocolVersion ?? DBNull.Value);
-                command.Parameters.AddWithValue("$loader", s.Loader.ToStorage());
+                command.Parameters.AddWithValue("$loader", s.Loader.ToString().ToLowerInvariant());
                 command.Parameters.AddWithValue("$loaderVersion", (object?)s.LoaderVersion ?? DBNull.Value);
                 command.Parameters.AddWithValue("$created", s.Created);
                 command.Parameters.AddWithValue("$modified", s.Modified);
