@@ -1,0 +1,46 @@
+name: C# migration build
+
+on:
+  push:
+    branches:
+      - blocklauncher-csharp-migration
+    paths:
+      - "migration-dotnet/**"
+      - ".github/workflows/dotnet-migration-build.yml"
+  pull_request:
+    branches:
+      - blocklauncher-csharp-migration
+    paths:
+      - "migration-dotnet/**"
+      - ".github/workflows/dotnet-migration-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Show SDK information
+        run: dotnet --info
+
+      - name: Restore desktop project and dependencies
+        run: dotnet restore migration-dotnet/BlockLauncher.Desktop/BlockLauncher.Desktop.csproj
+
+      - name: Build desktop project and dependencies
+        run: dotnet build migration-dotnet/BlockLauncher.Desktop/BlockLauncher.Desktop.csproj --configuration Release --no-restore
+
+      - name: Restore backend
+        run: dotnet restore migration-dotnet/BlockLauncher.Backend/BlockLauncher.Backend.csproj
+
+      - name: Build backend
+        run: dotnet build migration-dotnet/BlockLauncher.Backend/BlockLauncher.Backend.csproj --configuration Release --no-restore
