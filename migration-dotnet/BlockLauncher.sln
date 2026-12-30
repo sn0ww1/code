@@ -18,9 +18,17 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Backend", "Bl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Desktop", "BlockLauncher.Desktop\BlockLauncher.Desktop.csproj", "{C0AD0928-E397-4471-0265-8192A3B4C5D7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockLauncher.Minecraft.Tests", "BlockLauncher.Minecraft.Tests\\BlockLauncher.Minecraft.Tests.csproj", "{D1BE1A39-4E08-4E88-A4AA-6E2B1F9C7D31}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
   Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {D1BE1A39-4E08-4E88-A4AA-6E2B1F9C7D31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {D1BE1A39-4E08-4E88-A4AA-6E2B1F9C7D31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {D1BE1A39-4E08-4E88-A4AA-6E2B1F9C7D31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {D1BE1A39-4E08-4E88-A4AA-6E2B1F9C7D31}.Release|Any CPU.Build.0 = Release|Any CPU
  EndGlobalSection
 EndGlobal
