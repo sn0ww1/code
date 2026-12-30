@@ -41,6 +41,10 @@ The Vue/TypeScript frontend can remain, but its Tauri IPC bridge must be replace
 - Instance-link record and SQLite adapter: read, upsert and delete, with validation for required fields in each supported link kind.
 - SQLite group repository: list and transactionally replace an instance's group memberships.
 - Launch-overrides JSON record and SQLite adapter: read, upsert and delete while preserving unknown JSON fields for forward compatibility.
+- Instance-file record and SQLite adapter: list, upsert and delete rows in `instance_files`.
+- Content-entry record and SQLite adapter: list, upsert and delete rows in `instance_content_entries`, including requirement enum validation.
+- Content-set remote-reference and sync-state records with SQLite persistence, plus content update-check record and CRUD persistence.
+
 - Content source kinds and statuses match the upstream Rust definitions:
   `local`, `modrinth_modpack`, `server_project`, `modrinth_hosting`, `imported_modpack`, `shared_instance`; statuses `available`, `installing`, `stale`, `missing_files`.
 
@@ -49,7 +53,7 @@ The content-set and instance-link adapters use the existing schema and do not cr
 ## Remaining migration
 
 1. Finish instance persistence: links, groups, icon config, launch overrides, sync preferences, metadata reads and transactional creation/removal.
-2. Port content files, content entries, update checks, file watcher and content synchronization.
+2. Port filesystem watcher, reconciliation, bulk content mutations and end-to-end content synchronization. Basic file/content-entry/sync/update-check persistence is now present.
 3. Port Minecraft version metadata, Java discovery/download, libraries/assets and launch process.
 4. Port Fabric, Forge, NeoForge and Quilt installers.
 5. Port Microsoft/Xbox/Minecraft authentication and Modrinth API/networking behavior.
