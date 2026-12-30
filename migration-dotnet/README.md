@@ -1,21 +1,22 @@
 # BlockLauncher .NET migration
 
-Incremental C# replacement for the Rust desktop backend, launcher core, and (where required) the Labrinth backend. The Vue/TypeScript frontend is intended to remain in place while the Tauri/Rust host is replaced by a .NET desktop host.
+Incremental C# replacement for the Rust desktop backend, launcher core and (where required) Labrinth backend. The Vue/TypeScript frontend is intended to remain in place while the Tauri/Rust host is replaced by a .NET desktop host.
 
 ## Current status
 
-- `BlockLauncher.Core`: .NET 8 class library with the SQLite provider.
-- `Instances/InstancePathService`: guarded instance and project path resolution.
-- `Instances/InstanceRecord`: model matching the current Theseus SQLite `instances` table columns.
-- `Instances/SqliteInstanceRepository`: parameterized SQLite CRUD for the base `instances` table, with UTC Unix-second timestamps matching Rust.
-- The adapter does not create or alter schemas. It expects a database already containing the current Theseus `instances` table.
-- Related content-set, link, group and launch-override tables, full transactional profile creation, events and filesystem watcher integration remain unfinished.
+- .NET 8 solution scaffold: Core, Shared, Storage, Minecraft, Loaders, Networking, Backend and Desktop.
+- Core instance record, repository contract and guarded instance path resolution.
+- SQLite CRUD adapter for the base `instances` table.
+- Content-set record and exact storage enum mappings verified against upstream Rust.
+- SQLite content-set adapter with insert, get and list operations.
+
+The SQLite adapters expect the existing Theseus schema; they do not create or migrate a database. Full transactional instance creation and associated link/group/override/sync rows are not implemented yet.
 
 ## Full migration inventory
 
-See [MIGRATION-STATUS.md](./MIGRATION-STATUS.md) for the repository-wide inventory, target .NET architecture, migration order and acceptance criteria.
+See [MIGRATION-STATUS.md](./MIGRATION-STATUS.md) for the repository-wide inventory, target architecture, migration order and acceptance criteria.
 
-The reference branch currently contains 1,116 Rust source files, spread across the desktop shell, launcher core, Labrinth backend and shared libraries. This is a multi-stage port; the current code is only the persistence foundation, not a complete launcher replacement.
+The reference branch contains 1,116 Rust source files. This is a staged port, not a completed launcher replacement. Rust files are intentionally retained until their C# equivalents build and pass parity tests.
 
 ## Build
 
@@ -25,10 +26,12 @@ Install the .NET 8 SDK, then run:
 dotnet build .\BlockLauncher.Core\BlockLauncher.Core.csproj
 ```
 
+The full solution has not yet been verified as buildable. Desktop and Backend entry points and the remaining subsystem implementations are still pending.
+
 ## Migration principles
 
 1. Preserve the upstream Rust implementation until its replacement is complete and verified.
-2. Keep the existing SQLite user data compatible; do not silently reset or recreate databases.
-3. Port behavior and public contracts, not just filenames or superficial code structure.
-4. Add parity tests for each subsystem before removing its Rust implementation.
+2. Keep existing SQLite user data compatible; do not silently reset or recreate databases.
+3. Port behavior and public contracts, not just filenames or superficial structure.
+4. Add parity tests for each subsystem before removing Rust.
 5. The final clean build must work without Rust or Cargo installed.
