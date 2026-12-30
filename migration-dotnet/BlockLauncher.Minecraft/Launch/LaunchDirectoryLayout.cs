@@ -1,0 +1,1 @@
+namespace BlockLauncher.Minecraft.Launch; public sealed record LaunchDirectoryLayout(string Instance,string Game,string Assets,string Libraries,string Natives,string Versions);
