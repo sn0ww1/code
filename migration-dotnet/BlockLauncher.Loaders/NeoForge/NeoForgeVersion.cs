@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.NeoForge; public sealed record NeoForgeVersion(string MinecraftVersion,string Version);
