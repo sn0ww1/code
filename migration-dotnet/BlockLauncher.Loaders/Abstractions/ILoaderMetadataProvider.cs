@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Abstractions; public interface ILoaderMetadataProvider { LoaderKind Kind {get;} Task<IReadOnlyList<LoaderVersion>> GetVersionsAsync(string minecraftVersion,CancellationToken ct=default); }
