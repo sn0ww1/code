@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Downloads;
+public sealed record Checksum(ChecksumAlgorithm Algorithm,string Value) { public bool IsValid => !string.IsNullOrWhiteSpace(Value) && Value.All(Uri.IsHexDigit); }
