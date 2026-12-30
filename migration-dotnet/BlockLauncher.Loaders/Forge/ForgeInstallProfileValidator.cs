@@ -1,0 +1,2 @@
+namespace BlockLauncher.Loaders.Forge;
+public static class ForgeInstallProfileValidator { public static void Validate(JsonDocument profile){var root=profile.RootElement;if(root.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("Forge install profile must be an object.");if(!root.TryGetProperty("minecraft",out _)&&!root.TryGetProperty("version",out _))throw new InvalidDataException("Forge install profile does not identify a target version.");} }
