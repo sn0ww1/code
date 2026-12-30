@@ -38,7 +38,7 @@ public sealed class SqliteInstanceLaunchContextRepository
         await using var command = connection.CreateCommand();
         command.CommandText = """
             INSERT INTO instance_launch_overrides(instance_id, overrides)
-            VALUES($id, jsonb($json))
+            VALUES($id, $json)
             ON CONFLICT(instance_id) DO UPDATE SET overrides = excluded.overrides;
             """;
         command.Parameters.AddWithValue("$id", record.InstanceId);
