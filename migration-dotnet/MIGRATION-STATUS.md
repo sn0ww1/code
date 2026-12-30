@@ -15,3 +15,12 @@ namespace BlockLauncher.Minecraft.Installation; public static class InstallValid
 - Added shared installation planning, version selection/cache, artifact path and integrity checks, installation locking, manifest writing, cleanup and state/logging models.
 - Important limitation: Fabric/Quilt profile writing is a first-pass profile skeleton; Forge and NeoForge currently have metadata/model foundations rather than complete installer execution. The loader-specific installers do not yet resolve and download every transitive library/native artifact. Do not treat this as full parity with the Rust implementation.
 - No .NET build or automated tests have been run in this environment.
+
+
+## Следующий этап: Fabric profile
+
+- Добавлена загрузка полной launcher metadata Fabric для выбранной версии.
+- Профиль Fabric теперь формируется с mainClass из официальных метаданных, а не с жёстко заданным значением.
+- В JSON профиля записываются Maven libraries и URL артефактов.
+- Добавлены разбор Maven coordinates и безопасная загрузка артефактов во временный файл с проверкой размера/SHA-1 и атомарным переносом.
+- Это ещё не полный parity: установка библиотек пока не подключена к Fabric installer как обязательный шаг; нужны дальнейшая интеграция, natives/classifiers и тесты. Сборка не запускалась.
