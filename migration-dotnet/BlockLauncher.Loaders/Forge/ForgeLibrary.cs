@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Forge; public sealed record ForgeLibrary(string Name,string? Url,string? Checksums);
