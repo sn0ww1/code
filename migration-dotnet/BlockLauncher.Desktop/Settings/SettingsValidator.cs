@@ -1,0 +1,2 @@
+namespace BlockLauncher.Desktop.Settings;
+public static class SettingsValidator { public static SettingsValidationResult Validate(LauncherSettings s){var e=new List<string>();if(string.IsNullOrWhiteSpace(s.Language))e.Add("Language is required.");if(s.Downloads.ParallelDownloads is <1 or >32)e.Add("Parallel downloads must be between 1 and 32.");if(s.Java.MaximumMemoryMb is <=0)e.Add("Java memory must be positive.");if(s.Window.Width<640||s.Window.Height<480)e.Add("Window dimensions are too small.");return new(e.Count==0,e);} }
