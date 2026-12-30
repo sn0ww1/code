@@ -1,7 +1,5 @@
 namespace BlockLauncher.Core.Instances;
 
-public enum ContentSetRemoteRefType { SharedContentSet, HostingInstance }
-
 public static class ContentSetRemoteRefStorageValues
 {
     public static string ToStorage(this ContentSetRemoteRefType value) => value switch
