@@ -1,0 +1,3 @@
+using System.Text.Json.Serialization;
+namespace BlockLauncher.Networking.Modrinth;
+public sealed record Project([property: JsonPropertyName("id")] string Id,[property: JsonPropertyName("slug")] string Slug,[property: JsonPropertyName("title")] string Title,[property: JsonPropertyName("description")] string Description,[property: JsonPropertyName("project_type")] string ProjectType,[property: JsonPropertyName("downloads")] long Downloads,[property: JsonPropertyName("icon_url")] Uri? IconUrl);
