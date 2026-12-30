@@ -1,0 +1,1 @@
+namespace BlockLauncher.Networking.Downloads; public static class DownloadUriPolicy { public static void Validate(Uri uri){if(!uri.IsAbsoluteUri||uri.Scheme is not ("https" or "http"))throw new ArgumentException("Download URI must use HTTP or HTTPS.",nameof(uri));} }
