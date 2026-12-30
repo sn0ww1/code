@@ -1,0 +1,2 @@
+namespace BlockLauncher.Minecraft.Assets;
+public sealed record AssetDownloadProgress(long Completed,long Total,string? CurrentAsset){public double Fraction=>Total<=0?0:Math.Clamp((double)Completed/Total,0,1);}
