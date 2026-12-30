@@ -1,0 +1,1 @@
+using System.Text.Json; namespace BlockLauncher.Loaders.Forge; public static class ForgePromotionParser { public static IReadOnlyDictionary<string,string> Parse(string json){using var doc=JsonDocument.Parse(json);return doc.RootElement.GetProperty("promos").EnumerateObject().ToDictionary(x=>x.Name,x=>x.Value.GetString()??string.Empty);} }
