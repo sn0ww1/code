@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.NeoForge; public sealed record NeoForgeCoordinate(string MinecraftVersion,string Version) { public string MavenArtifact=>$"net.neoforged:neoforge:{Version}"; }
