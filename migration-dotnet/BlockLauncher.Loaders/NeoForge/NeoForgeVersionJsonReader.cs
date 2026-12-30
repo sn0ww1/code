@@ -1,0 +1,3 @@
+using System.IO.Compression;using System.Text.Json;
+namespace BlockLauncher.Loaders.NeoForge;
+public sealed class NeoForgeVersionJsonReader { public async Task<JsonDocument?> ReadAsync(string jar,CancellationToken ct=default){using var zip=ZipFile.OpenRead(jar);var entry=zip.GetEntry("version.json");if(entry is null)return null;await using var stream=entry.Open();return await JsonDocument.ParseAsync(stream,cancellationToken:ct);} }
