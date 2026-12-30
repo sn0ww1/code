@@ -1,0 +1,1 @@
+namespace BlockLauncher.Loaders.Models; public sealed record LoaderCompatibility(LoaderKind Loader,string MinecraftVersion,bool Supported,string? Reason=null);
