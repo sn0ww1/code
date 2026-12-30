@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthSearchFacets { public static string Loader(string value)=>$"categories:{value}"; public static string GameVersion(string value)=>$"versions:{value}"; public static string ProjectType(string value)=>$"project_type:{value}"; }
