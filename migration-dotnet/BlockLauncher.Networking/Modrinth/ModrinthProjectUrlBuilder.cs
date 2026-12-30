@@ -1,0 +1,2 @@
+namespace BlockLauncher.Networking.Modrinth;
+public static class ModrinthProjectUrlBuilder { public static Uri Project(string id)=>new($"https://modrinth.com/project/{Uri.EscapeDataString(id)}");public static Uri Version(string id)=>new($"https://modrinth.com/version/{Uri.EscapeDataString(id)}"); }
