@@ -1,0 +1,1 @@
+using BlockLauncher.Loaders.Models; namespace BlockLauncher.Loaders.Abstractions; public interface ILoaderProfileWriter { Task<string> WriteAsync(string gameDirectory,LoaderProfile profile,CancellationToken ct=default); }
