@@ -118,12 +118,15 @@ fn build_agent(out_dir: &Path) {
 
     let mut build_dir_str = OsString::from("-Dorg.gradle.project.buildDir=");
     build_dir_str.push(out_dir.join("agent"));
-    let exit_status = Command::new(gradle_path)
+    let mut command = Command::new(gradle_path);
+    command
         .arg(build_dir_str)
         .arg("shadowJar")
         .arg("--no-daemon")
         .arg("--console=rich")
-        .current_dir(dunce::canonicalize("agent").unwrap())
+        .current_dir(dunce::canonicalize("agent").unwrap());
+    configure_gradle_environment(&mut command);
+    let exit_status = command
         .status()
         .expect("Failed to wait on Gradle build");
 
@@ -132,3 +135,40 @@ fn build_agent(out_dir: &Path) {
         exit(exit_status.code().unwrap_or(1));
     }
 }
+
+/// Make Gradle use the same locally installed JDK and cache that are available
+/// to the developer's interactive shell. Cargo build scripts can be launched by
+/// IDEs or package managers that do not export JAVA_HOME / GRADLE_USER_HOME.
+fn configure_gradle_environment(command: &mut Command) {
+    if env::var_os("JAVA_HOME").is_none() {
+        if let Some(java_home) = find_java_home() {
+            command.env("JAVA_HOME", java_home);
+        }
+    }
+
+    if env::var_os("GRADLE_USER_HOME").is_none() {
+        // Prefer an existing non-profile cache when present. This also avoids
+        // Windows process-argument-file issues on systems with non-ASCII user
+        // profile paths. Otherwise keep Gradle's normal default behavior.
+        let preferred = PathBuf::from(r"C:\GradleHome");
+        if preferred.is_dir() {
+            command.env("GRADLE_USER_HOME", preferred);
+        }
+    }
+}
+
+fn find_java_home() -> Option<PathBuf> {
+    let path = env::var_os("PATH")?;
+    for directory in env::split_paths(&path) {
+        let java_exe = directory.join(if cfg!(windows) { "java.exe" } else { "java" });
+        if java_exe.is_file()
+            && directory.file_name().is_some_and(|name| name.eq_ignore_ascii_case("bin"))
+        {
+            if let Some(home) = directory.parent() {
+                return Some(home.to_path_buf());
+            }
+        }
+    }
+    None
+}
+
